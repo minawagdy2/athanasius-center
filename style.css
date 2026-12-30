@@ -255,8 +255,8 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 @keyframes crossSweep{from{transform:translate3d(-38%,0,0)}to{transform:translate3d(38%,0,0)}}
 
 /* زخرفة خفيفة على القسم العنابي */
-.site-foot{position:relative;isolation:isolate}
-.site-foot::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url(pattern.png);background-size:56px 56px;opacity:.085;pointer-events:none}
+.foot{position:relative;isolation:isolate}
+.foot::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url(pattern.png);background-size:56px 56px;opacity:.085;pointer-events:none}
 
 /* ---------------- notices ---------------- */
 .notice{
