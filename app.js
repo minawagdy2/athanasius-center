@@ -268,10 +268,10 @@ function loadPdfjs(){
   if (pdfjsReady) return pdfjsReady;
   pdfjsReady = new Promise((res, rej) => {
     const s = document.createElement('script');
-    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.src = 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js';
     s.onload = () => {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc =
-        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
       res(window.pdfjsLib);
     };
     s.onerror = rej;
@@ -318,7 +318,12 @@ async function openPdf(url, title){
   stage.appendChild(note);
   try{
     const lib = await loadPdfjs();
-    pdfDoc = await lib.getDocument(url).promise;
+    pdfDoc = await lib.getDocument({
+      url,
+      cMapUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/cmaps/',
+      cMapPacked: true,
+      standardFontDataUrl: 'https://unpkg.com/pdfjs-dist@3.11.174/standard_fonts/'
+    }).promise;
     pdfPage = Math.min(Math.max(1, pdfLoad(url)), pdfDoc.numPages);
     note.remove();
     canvas.style.display = 'block';
