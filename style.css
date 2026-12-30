@@ -71,7 +71,7 @@ h1,h2,h3{font-family:'Baloo','Cairo',sans-serif;line-height:1.35;margin:0}
 }
 .tabbar::-webkit-scrollbar{display:none}
 .tab-pill{
-  position:absolute;top:4px;bottom:4px;border-radius:11px;
+  position:absolute;top:4px;bottom:4px;left:0;right:auto;border-radius:11px;
   background:linear-gradient(160deg,var(--gold-500),var(--gold-700));
   box-shadow:0 4px 14px rgba(201,162,39,.35);
   transition:transform .42s var(--ease),width .42s var(--ease);
@@ -282,3 +282,12 @@ h1,h2,h3{font-family:'Baloo','Cairo',sans-serif;line-height:1.35;margin:0}
   .reveal{opacity:1;transform:none}
   .card{opacity:1;transform:none}
 }
+
+/* ---------- catalog tags ---------- */
+.card-tag{
+  align-self:flex-start;margin-top:10px;font-size:12.5px;font-weight:700;
+  color:var(--brown-700);background:rgba(201,162,39,.14);
+  border:1px solid rgba(201,162,39,.45);border-radius:999px;padding:3px 12px;
+}
+.card-tag.live{background:var(--brown-800);color:#f7ecd6;border-color:var(--brown-800)}
+.audio-card .card-tag{margin-top:6px}
