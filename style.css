@@ -89,7 +89,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   transition:color .3s var(--ease),background .3s var(--ease);
 }
 .tab:hover{color:#fff;background:rgba(255,255,255,.05)}
-.tab[aria-selected="true"]{color:#fff;background:rgba(255,255,255,.07)}
+.tab[aria-selected="true"]{color:#fff}
 
 /* ---------------- panels ---------------- */
 .panel{min-height:64vh;padding-bottom:64px}
@@ -101,8 +101,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .hero{padding:64px 0 34px;text-align:center;background:var(--paper)}
 .hero-in{max-width:840px}
 .eyebrow{
-  font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
-  color:var(--gold);font-weight:700;margin-bottom:18px;
+  font-size:13px;color:var(--gold);font-weight:700;margin-bottom:16px;
 }
 .hero-title{
   font-size:clamp(28px,4.4vw,44px);line-height:1.45;color:var(--maroon);
@@ -202,7 +201,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   font-variant-numeric:tabular-nums;
 }
 .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:7px;flex:1}
-.card-series{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.card-series{font-size:12px;font-weight:700;color:var(--gold)}
 .card-title{font-family:'Amiri',serif;font-weight:700;font-size:18px;color:var(--ink);line-height:1.5}
 .card-meta{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);flex-wrap:wrap}
 .dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
@@ -211,7 +210,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .pub .card-body{gap:6px}
 .pub-desc{font-size:13.5px;color:var(--muted);line-height:1.75}
 .card-tag{
-  align-self:flex-start;margin-top:12px;font-size:12px;font-weight:700;letter-spacing:.04em;
+  align-self:flex-start;margin-top:12px;font-size:12px;font-weight:700;
   color:var(--maroon);background:var(--paper-2);border:1px solid var(--line-2);
   border-radius:3px;padding:4px 12px;
 }
