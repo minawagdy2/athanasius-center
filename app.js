@@ -166,7 +166,7 @@ runCounters();
 
 /* ---------------- audio player ---------------- */
 const audio = new Audio();
-audio.preload = 'none';
+audio.preload = 'metadata';
 let currentCard = null;
 let rate = 1;
 
@@ -254,7 +254,8 @@ document.addEventListener('input', e => {
   r.style.setProperty('--p', (100 * r.value / (r.max || 1)) + '%');
 });
 
-audio.addEventListener('loadedmetadata', () => { if (currentCard) updateTime(currentCard); });
+['loadedmetadata','durationchange','seeked','play','pause'].forEach(ev =>
+  audio.addEventListener(ev, () => { if (currentCard) updateTime(currentCard); }));
 audio.addEventListener('timeupdate', () => { if (currentCard) updateTime(currentCard); });
 audio.addEventListener('ended', () => { if (currentCard){ setIcon(currentCard, false); updateTime(currentCard); } });
 
