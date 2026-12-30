@@ -237,28 +237,34 @@ renderLectures();
 
 /* ---------------- publications + audio from JSON ---------------- */
 function pubCard(p){
-  const meta = [p.author, p.pages ? ar(p.pages) + ' صفحة' : '', p.size_mb ? ar(p.size_mb) + ' ميجا' : '']
-    .filter(Boolean).join(' · ');
-  return `<a class="card pub in" href="${p.file}" target="_blank" rel="noopener">
+  const href = p.file || p.post || '#';
+  const meta = [p.author, p.size ? p.size : '', p.date ? p.date : ''].filter(Boolean).join(' · ');
+  const tag = p.file ? 'تحميل PDF' : 'على التليجرام';
+  return `<a class="card pub in" href="${href}" target="_blank" rel="noopener">
     <span class="card-body">
       <span class="card-series">${p.category || 'إصدار'}</span>
       <span class="card-title">${p.title}</span>
       ${p.desc ? `<span class="pub-desc">${p.desc}</span>` : ''}
       <span class="card-meta">${meta ? `<span>${meta}</span>` : ''}</span>
+      <span class="card-tag${p.file ? ' live' : ''}">${tag}</span>
     </span>
   </a>`;
 }
 function audioCard(a){
-  const meta = [a.speaker, a.secs ? fmtDur(a.secs) : ''].filter(Boolean).join(' · ');
-  return `<div class="card audio-card in">
-    <div class="card-body">
-      <span class="card-series">محاضرة صوتية</span>
+  const href = a.file || a.post || '#';
+  const meta = [a.speaker, a.secs ? fmtDur(a.secs) : '', a.date || ''].filter(Boolean).join(' · ');
+  const body = a.file
+    ? `<audio controls preload="none" src="${a.file}"></audio>`
+    : `<span class="card-tag">اسمعها على التليجرام</span>`;
+  return `<a class="card audio-card in" href="${href}" target="_blank" rel="noopener">
+    <span class="card-body">
+      <span class="card-series">${a.series || 'محاضرة صوتية'}</span>
       <span class="card-title">${a.title}</span>
       ${a.desc ? `<span class="pub-desc">${a.desc}</span>` : ''}
       <span class="card-meta">${meta ? `<span>${meta}</span>` : ''}</span>
-      <audio controls preload="none" src="${a.file}"></audio>
-    </div>
-  </div>`;
+      ${body}
+    </span>
+  </a>`;
 }
 
 async function loadJSON(path){
@@ -271,8 +277,8 @@ async function loadJSON(path){
 }
 
 (async function loadContent(){
-  const pubs = (await loadJSON('publications.json')).filter(p => p.title && p.file);
-  const auds = (await loadJSON('audio.json')).filter(a => a.title && a.file);
+  const pubs = (await loadJSON('publications.json')).filter(p => p.title && (p.file || p.post));
+  const auds = (await loadJSON('audio.json')).filter(a => a.title && (a.file || a.post));
 
   const sp = document.getElementById('statPubs');
   if (sp){ sp.dataset.count = pubs.length; if (!counted) sp.textContent = ar(pubs.length); }
