@@ -38,6 +38,18 @@ const LECTURES = [
 const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
 const ar = n => String(n).replace(/[0-9]/g, d => AR[+d]);
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const arDec = s => ar(String(s)).replace(/\./g, '٫');
+/* حجم الملف بالحروف العربية، عشان مايتقلبش في الاتجاه من اليمين للشمال */
+function arSize(raw){
+  if (!raw) return '';
+  const m = String(raw).match(/([\d.]+)\s*(B|KB|MB|GB)?/i);
+  if (!m) return '';
+  const n = parseFloat(m[1]);
+  const unit = (m[2] || 'KB').toUpperCase();
+  const names = { B: 'بايت', KB: 'كيلوبايت', MB: 'ميجابايت', GB: 'جيجابايت' };
+  const txt = n >= 100 ? String(Math.round(n)) : n.toFixed(1).replace(/\.0$/, '');
+  return `${arDec(txt)} ${names[unit] || ''}`.trim();
+}
 
 function fmtDur(secs){
   const m = Math.round(secs / 60), h = Math.floor(m / 60), mm = m % 60;
@@ -238,7 +250,7 @@ renderLectures();
 /* ---------------- publications + audio from JSON ---------------- */
 function pubCard(p){
   const href = p.file || p.post || '#';
-  const meta = [p.author, p.size ? p.size : '', p.date ? p.date : ''].filter(Boolean).join(' · ');
+  const meta = [p.author || '', arSize(p.size)].filter(Boolean).join(' · ');
   const tag = p.file ? 'تحميل PDF' : 'على التليجرام';
   return `<a class="card pub in" href="${href}" target="_blank" rel="noopener">
     <span class="card-body">
@@ -252,7 +264,7 @@ function pubCard(p){
 }
 function audioCard(a){
   const href = a.file || a.post || '#';
-  const meta = [a.speaker, a.secs ? fmtDur(a.secs) : '', a.date || ''].filter(Boolean).join(' · ');
+  const meta = [a.speaker || '', a.secs ? fmtDur(a.secs) : ''].filter(Boolean).join(' · ');
   const body = a.file
     ? `<audio controls preload="none" src="${a.file}"></audio>`
     : `<span class="card-tag">اسمعها على التليجرام</span>`;

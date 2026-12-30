@@ -74,8 +74,8 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   box-shadow:0 1px 0 rgba(255,255,255,.06) inset;
 }
 .tabbar{
-  position:relative;display:flex;justify-content:center;gap:0;
-  overflow-x:auto;scrollbar-width:none;
+  position:relative;display:flex;justify-content:safe center;gap:0;
+  overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;
 }
 .tabbar::-webkit-scrollbar{display:none}
 .tab-pill{
@@ -207,7 +207,9 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .dot{width:3px;height:3px;border-radius:50%;background:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:34px 0}
 .pub{padding:0}
-.pub .card-body{gap:6px}
+.pub-grid{align-items:start}
+.pub-grid .card-meta{margin-top:0}
+.pub .card-body{gap:6px;flex:0 0 auto}
 .pub-desc{font-size:13.5px;color:var(--muted);line-height:1.75}
 .card-tag{
   align-self:flex-start;margin-top:12px;font-size:12px;font-weight:700;
@@ -292,8 +294,8 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .section-block{padding-top:48px}
   .about-card{padding:28px 22px}
   .notice{padding:34px 22px}
-  .tab{padding:11px 9px;font-size:12.5px;flex:0 0 auto}
-  .tabbar{justify-content:center}
+  .tab{padding:12px 4px;font-size:12.5px;flex:1 1 0;min-width:0;letter-spacing:0}
+  .tabbar{justify-content:stretch;overflow:visible}
   .cta{gap:10px}
   .btn{padding:11px 20px;font-size:14.5px}
   .modal{padding:10px}
