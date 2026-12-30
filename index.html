@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مركز القديس البابا اثناسيوس الرسولي · للتعليم المسيحي</title>
+<meta name="description" content="الموقع الرسمي لمركز القديس البابا اثناسيوس الرسولي للتعليم المسيحي بالإسكندرية: محاضرات المركز وإصداراته.">
+<meta name="theme-color" content="#3a2112">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مركز القديس البابا اثناسيوس الرسولي · للتعليم المسيحي">
+<meta property="og:description" content="الموقع الرسمي لمركز القديس البابا اثناسيوس الرسولي للتعليم المسيحي: المحاضرات والإصدارات.">
+<meta property="og:image" content="logo-512.png">
+<meta property="og:locale" content="ar_EG">
+<link rel="icon" href="logo-192.png">
+<link rel="apple-touch-icon" href="logo-192.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<a class="skip" href="#lectures">تخطَّ إلى المحاضرات</a>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top">
+      <img class="brand-logo" src="logo-192.png" alt="شعار مركز القديس البابا اثناسيوس الرسولي">
+      <span class="brand-txt">
+        <span class="brand-name">مركز القديس البابا اثناسيوس الرسولي</span>
+        <span class="brand-sub">للتعليم المسيحي · بالإسكندرية</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="#about">عن المركز</a>
+      <a href="#lectures">المحاضرات</a>
+      <a href="#publications">الإصدارات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div class="hero-txt">
+        <div class="eyebrow">مركز القديس البابا اثناسيوس الرسولي</div>
+        <h1>للتعليم المسيحي<br><span class="gold">بالإسكندرية</span></h1>
+        <p class="lead">الموقع الرسمي للمركز: محاضراته وإصداراته في مكان واحد. تسمع المحاضرة كاملة، وتقرأ الإصدار، وتوصل لأي محاضرة بالبحث.</p>
+        <div class="cta">
+          <a class="btn primary" href="#lectures">المحاضرات</a>
+          <a class="btn ghost" href="#publications">الإصدارات</a>
+          <a class="btn ghost" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">قناة التليجرام</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="halo"></div>
+        <img src="logo-512.png" alt="أيقونة القديس البابا اثناسيوس الرسولي" class="hero-logo">
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="stats" id="stats">
+        <li><b id="statLectures">—</b><span>محاضرة</span></li>
+        <li><b id="statSeries">—</b><span>سلسلة</span></li>
+        <li><b id="statHours">—</b><span>ساعة من المحاضرات</span></li>
+        <li><b id="statPubs">—</b><span>إصدار</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>كلمة عن المركز</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="about-card" id="aboutCard">
+        <div class="about-mark">❞</div>
+        <p class="about-empty">هنا هتتحط كلمة المركز بنصّها الرسمي.</p>
+        <p class="about-note">النص لسه موصلش. المكان محجوز لحد ما يوصل نص الكلمة من المركز.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="lectures" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>المحاضرات</h2>
+        <span class="rule"></span>
+        <p class="sec-sub">كل محاضرات المركز المنشورة على قناته، مسجّلة كاملة. المحاضرات الصوتية كمان موجودة على قناة التليجرام.</p>
+      </div>
+
+      <div class="tools">
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.4 4.4 1.4-1.4-4.4-4.4A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+          <input id="q" type="search" placeholder="دوّر باسم المحاضرة أو المحاضر" aria-label="بحث في المحاضرات" autocomplete="off">
+        </div>
+        <div class="chips" id="filters" role="group" aria-label="تصفية حسب السلسلة"></div>
+      </div>
+
+      <div class="grid" id="lectureGrid"></div>
+      <p class="empty hidden" id="lectureEmpty">مفيش محاضرة بالاسم ده. جرّب كلمة تانية.</p>
+    </div>
+  </section>
+
+  <section id="publications" class="section">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>الإصدارات</h2>
+        <span class="rule"></span>
+        <p class="sec-sub">إصدارات المركز من الكتب والملازم، PDF ينزل ويتقرأ على الموبايل أو الكمبيوتر.</p>
+      </div>
+      <div class="pub-empty" id="pubEmpty">
+        <div class="pub-ico">📚</div>
+        <h3>الإصدارات في الطريق</h3>
+        <p>ملفات الـPDF موجودة على قناة التليجرام. أول ما توصل، كل إصدار هيتحط هنا بغلافه ووصفه ولينك تحميل مباشر.</p>
+        <a class="btn primary" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">افتح قناة التليجرام</a>
+      </div>
+      <div class="grid pub-grid hidden" id="pubGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>تواصل</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="links">
+        <a class="link-card" href="https://youtube.com/@popeathanasiustheapostolic" target="_blank" rel="noopener">
+          <span class="lc-ico yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.8C19.4 5 12 5 12 5s-7.4 0-8.9.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.7 1.8C4.6 19 12 19 12 19s7.4 0 8.9-.5a2.5 2.5 0 0 0 1.7-1.8C23 15.2 23 12 23 12ZM9.8 15.3V8.7l6 3.3-6 3.3Z"/></svg></span>
+          <span class="lc-txt"><b>يوتيوب</b><span>محاضرات المركز كاملة بالفيديو</span></span>
+        </a>
+        <a class="link-card" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">
+          <span class="lc-ico tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.2 2 11.7c-1-.3-1-1 .2-1.5l18.3-7c.9-.3 1.6.2 1.4 1.1Z"/></svg></span>
+          <span class="lc-txt"><b>تليجرام</b><span>المحاضرات الصوتية والإصدارات PDF</span></span>
+        </a>
+        <a class="link-card" href="https://www.facebook.com/share/1FKe3SS9oS/" target="_blank" rel="noopener">
+          <span class="lc-ico fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></span>
+          <span class="lc-txt"><b>فيسبوك</b><span>صفحة المركز</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="logo-192.png" alt="" class="foot-logo">
+    <p>مركز القديس البابا اثناسيوس الرسولي · للتعليم المسيحي · بالإسكندرية</p>
+    <p class="tiny">الموقع الرسمي للمركز · محاضراته وإصداراته</p>
+  </div>
+</footer>
+
+<div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="مشغّل المحاضرة">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="إغلاق">✕</button>
+    <div class="player" id="player"></div>
+    <div class="modal-meta">
+      <b id="modalTitle"></b>
+      <span id="modalSub"></span>
+      <a id="modalLink" class="tiny-link" href="#" target="_blank" rel="noopener">افتح على يوتيوب</a>
+    </div>
+  </div>
+</div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
