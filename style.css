@@ -109,7 +109,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   border-radius:50%;filter:blur(2px);z-index:0;
 }
 
-.hero{padding:64px 0 34px;text-align:center;background:var(--paper)}
+.hero{padding:64px 0 34px;text-align:center;background:transparent}
 .hero-in{max-width:840px}
 .eyebrow{
   font-size:13px;color:var(--gold);font-weight:700;margin-bottom:16px;
