@@ -16,66 +16,72 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
-<a class="skip" href="#lectures">تخطَّ إلى المحاضرات</a>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="#top">
+    <a class="brand" href="#about" data-tab="about">
       <img class="brand-logo" src="logo.webp" alt="شعار مركز القديس البابا اثناسيوس الرسولي">
       <span class="brand-txt">
         <span class="brand-name">مركز القديس البابا اثناسيوس الرسولي</span>
         <span class="brand-sub">للتعليم المسيحي · بالإسكندرية</span>
       </span>
     </a>
-    <nav class="nav" aria-label="أقسام الموقع">
-      <a href="#about">عن المركز</a>
-      <a href="#lectures">المحاضرات</a>
-      <a href="#publications">الإصدارات</a>
-      <a href="#contact">تواصل</a>
+  </div>
+  <div class="wrap tabbar-wrap">
+    <nav class="tabbar" role="tablist" aria-label="أقسام الموقع">
+      <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+      <button class="tab" role="tab" id="tb-about" aria-controls="tab-about" aria-selected="true" data-tab="about">عن المركز</button>
+      <button class="tab" role="tab" id="tb-lectures" aria-controls="tab-lectures" aria-selected="false" data-tab="lectures">المحاضرات</button>
+      <button class="tab" role="tab" id="tb-audio" aria-controls="tab-audio" aria-selected="false" data-tab="audio">الصوتيات</button>
+      <button class="tab" role="tab" id="tb-publications" aria-controls="tab-publications" aria-selected="false" data-tab="publications">الإصدارات</button>
+      <button class="tab" role="tab" id="tb-contact" aria-controls="tab-contact" aria-selected="false" data-tab="contact">تواصل</button>
     </nav>
   </div>
 </header>
 
-<main id="top">
+<main id="main">
 
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div class="hero-txt">
-        <div class="eyebrow">مركز القديس البابا اثناسيوس الرسولي</div>
-        <h1>للتعليم المسيحي<br><span class="gold">بالإسكندرية</span></h1>
-        <p class="lead">الموقع الرسمي للمركز: محاضراته وإصداراته في مكان واحد. تسمع المحاضرة كاملة، وتقرأ الإصدار، وتوصل لأي محاضرة بالبحث.</p>
-        <div class="cta">
-          <a class="btn primary" href="#lectures">المحاضرات</a>
-          <a class="btn ghost" href="#publications">الإصدارات</a>
-          <a class="btn ghost" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">قناة التليجرام</a>
+  <!-- ============ عن المركز ============ -->
+  <section class="panel" id="tab-about" role="tabpanel" aria-labelledby="tb-about" tabindex="-1">
+    <div class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-txt">
+          <div class="eyebrow reveal">مركز القديس البابا اثناسيوس الرسولي</div>
+          <h1 class="reveal">للتعليم المسيحي<br><span class="gold">بالإسكندرية</span></h1>
+          <p class="lead reveal">الموقع الرسمي للمركز: محاضراته وإصداراته في مكان واحد. تسمع المحاضرة كاملة، وتقرأ الإصدار، وتوصل لأي محاضرة بالبحث.</p>
+          <div class="cta reveal">
+            <button class="btn primary" data-tab="lectures">المحاضرات</button>
+            <button class="btn ghost" data-tab="publications">الإصدارات</button>
+            <a class="btn ghost" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">قناة التليجرام</a>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="halo"></div>
+          <img src="logo.webp" alt="أيقونة القديس البابا اثناسيوس الرسولي" class="hero-logo" id="heroLogo">
         </div>
       </div>
-      <div class="hero-art">
-        <div class="halo"></div>
-        <img src="logo.webp" alt="أيقونة القديس البابا اثناسيوس الرسولي" class="hero-logo">
-      </div>
     </div>
+
     <div class="wrap">
       <ul class="stats" id="stats">
-        <li><b id="statLectures">—</b><span>محاضرة</span></li>
-        <li><b id="statSeries">—</b><span>سلسلة</span></li>
-        <li><b id="statHours">—</b><span>ساعة من المحاضرات</span></li>
-        <li><b id="statPubs">—</b><span>إصدار</span></li>
+        <li class="reveal"><b data-count="10">٠</b><span>محاضرة</span></li>
+        <li class="reveal"><b data-count="3">٠</b><span>سلسلة</span></li>
+        <li class="reveal"><b data-hours="1">٠</b><span>ساعة من المحاضرات</span></li>
+        <li class="reveal"><b data-count="0" id="statPubs">٠</b><span>إصدار</span></li>
       </ul>
     </div>
-  </section>
 
-  <section id="about" class="section">
-    <div class="wrap">
-      <div class="sec-head">
+    <div class="wrap about-wrap">
+      <div class="sec-head reveal">
         <h2>كلمة عن المركز</h2>
         <span class="rule"></span>
       </div>
-      <div class="about-card" id="aboutCard">
+      <div class="about-card reveal">
         <div class="about-mark">❞</div>
         <p class="about-empty">هنا هتتحط كلمة المركز بنصّها الرسمي.</p>
         <p class="about-note">النص لسه موصلش. المكان محجوز لحد ما يوصل نص الكلمة من المركز.</p>
@@ -83,14 +89,14 @@
     </div>
   </section>
 
-  <section id="lectures" class="section alt">
-    <div class="wrap">
+  <!-- ============ المحاضرات ============ -->
+  <section class="panel" id="tab-lectures" role="tabpanel" aria-labelledby="tb-lectures" tabindex="-1" hidden>
+    <div class="wrap panel-head">
       <div class="sec-head">
         <h2>المحاضرات</h2>
         <span class="rule"></span>
-        <p class="sec-sub">كل محاضرات المركز المنشورة على قناته، مسجّلة كاملة. المحاضرات الصوتية كمان موجودة على قناة التليجرام.</p>
       </div>
-
+      <p class="sec-sub">كل محاضرات المركز المنشورة على قناته، مسجّلة كاملة. المحاضرات الصوتية كمان موجودة على قناة التليجرام.</p>
       <div class="tools">
         <div class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4a6 6 0 1 0 3.9 10.6l4.4 4.4 1.4-1.4-4.4-4.4A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
@@ -98,45 +104,73 @@
         </div>
         <div class="chips" id="filters" role="group" aria-label="تصفية حسب السلسلة"></div>
       </div>
-
+    </div>
+    <div class="wrap">
       <div class="grid" id="lectureGrid"></div>
       <p class="empty hidden" id="lectureEmpty">مفيش محاضرة بالاسم ده. جرّب كلمة تانية.</p>
     </div>
   </section>
 
-  <section id="publications" class="section">
+  <!-- ============ الصوتيات ============ -->
+  <section class="panel" id="tab-audio" role="tabpanel" aria-labelledby="tb-audio" tabindex="-1" hidden>
+    <div class="wrap panel-head">
+      <div class="sec-head">
+        <h2>الصوتيات</h2>
+        <span class="rule"></span>
+      </div>
+      <p class="sec-sub">المحاضرات الصوتية للمركز، تتسمع من هنا مباشرة أو تنزّل وتسمعها من غير نت.</p>
+    </div>
     <div class="wrap">
+      <div class="grid" id="audioGrid"></div>
+      <div class="pub-empty" id="audioEmpty">
+        <div class="pub-ico">🎧</div>
+        <h3>الصوتيات في الطريق</h3>
+        <p>المحاضرات الصوتية موجودة على قناة التليجرام. أول ما توصل، كل محاضرة هتتحط هنا بعنوانها ومحاضرها ومدتها، وتتسمع من غير ما تسيب الصفحة.</p>
+        <a class="btn primary" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">افتح قناة التليجرام</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ الإصدارات ============ -->
+  <section class="panel" id="tab-publications" role="tabpanel" aria-labelledby="tb-publications" tabindex="-1" hidden>
+    <div class="wrap panel-head">
       <div class="sec-head">
         <h2>الإصدارات</h2>
         <span class="rule"></span>
-        <p class="sec-sub">إصدارات المركز من الكتب والملازم، PDF ينزل ويتقرأ على الموبايل أو الكمبيوتر.</p>
       </div>
+      <p class="sec-sub">إصدارات المركز من الكتب والملازم، PDF ينزل ويتقرأ على الموبايل أو الكمبيوتر.</p>
+    </div>
+    <div class="wrap">
+      <div class="grid pub-grid" id="pubGrid"></div>
       <div class="pub-empty" id="pubEmpty">
         <div class="pub-ico">📚</div>
         <h3>الإصدارات في الطريق</h3>
         <p>ملفات الـPDF موجودة على قناة التليجرام. أول ما توصل، كل إصدار هيتحط هنا بغلافه ووصفه ولينك تحميل مباشر.</p>
         <a class="btn primary" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">افتح قناة التليجرام</a>
       </div>
-      <div class="grid pub-grid hidden" id="pubGrid"></div>
     </div>
   </section>
 
-  <section id="contact" class="section alt">
-    <div class="wrap">
+  <!-- ============ تواصل ============ -->
+  <section class="panel" id="tab-contact" role="tabpanel" aria-labelledby="tb-contact" tabindex="-1" hidden>
+    <div class="wrap panel-head">
       <div class="sec-head">
         <h2>تواصل</h2>
         <span class="rule"></span>
       </div>
+      <p class="sec-sub">قنوات المركز الرسمية.</p>
+    </div>
+    <div class="wrap">
       <div class="links">
-        <a class="link-card" href="https://youtube.com/@popeathanasiustheapostolic" target="_blank" rel="noopener">
+        <a class="link-card reveal" href="https://youtube.com/@popeathanasiustheapostolic" target="_blank" rel="noopener">
           <span class="lc-ico yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12s0-3.2-.4-4.7a2.5 2.5 0 0 0-1.7-1.8C19.4 5 12 5 12 5s-7.4 0-8.9.5A2.5 2.5 0 0 0 1.4 7.3C1 8.8 1 12 1 12s0 3.2.4 4.7a2.5 2.5 0 0 0 1.7 1.8C4.6 19 12 19 12 19s7.4 0 8.9-.5a2.5 2.5 0 0 0 1.7-1.8C23 15.2 23 12 23 12ZM9.8 15.3V8.7l6 3.3-6 3.3Z"/></svg></span>
           <span class="lc-txt"><b>يوتيوب</b><span>محاضرات المركز كاملة بالفيديو</span></span>
         </a>
-        <a class="link-card" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">
+        <a class="link-card reveal" href="https://t.me/+9pUen6F3wlQzYzA0" target="_blank" rel="noopener">
           <span class="lc-ico tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.6 20c-.2 1-.9 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L6.7 13.2 2 11.7c-1-.3-1-1 .2-1.5l18.3-7c.9-.3 1.6.2 1.4 1.1Z"/></svg></span>
           <span class="lc-txt"><b>تليجرام</b><span>المحاضرات الصوتية والإصدارات PDF</span></span>
         </a>
-        <a class="link-card" href="https://www.facebook.com/61567858445755" target="_blank" rel="noopener">
+        <a class="link-card reveal" href="https://www.facebook.com/61567858445755" target="_blank" rel="noopener">
           <span class="lc-ico fb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H8v3h2v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1Z"/></svg></span>
           <span class="lc-txt"><b>فيسبوك</b><span>صفحة المركز</span></span>
         </a>
@@ -165,6 +199,6 @@
   </div>
 </div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
