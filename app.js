@@ -1,7 +1,7 @@
 /* =====================================================================
-   بيانات المحاضرات والإصدارات + عرض الصفحة
-   كل البيانات هنا حقيقية من قناة المركز على يوتيوب.
-   الإصدارات (PDF) لسه موصلة: تتضاف في PUBLISHING تحت وتظهر لوحدها.
+   بيانات المحاضرات + التبويبات والحركة
+   كل بيانات المحاضرات هنا حقيقية من قناة المركز على يوتيوب.
+   الإصدارات بتتقرا من publications.json، والصوتيات من audio.json.
    ===================================================================== */
 
 const SERIES = {
@@ -23,55 +23,170 @@ const LECTURES = [
   { id: 'gtIxx_ZDc0I', series: 'event', no: 1, title: 'كلمة الأنبا بافلي في حفل التخرج ٢٠٢٦', speaker: 'الأنبا بافلي',  secs: 1003 }
 ];
 
-/* ---------------- الإصدارات (PDF) ----------------
-   كل الإصدارات بتتقرا من ملف publications.json في نفس المجلد.
-   شكل الملف:
-   {
-     "items": [
-       {
-         "title": "اسم الإصدار",            // مطلوب
-         "file":  "publications/name.pdf",  // مطلوب، مسار الـPDF في الموقع
-         "author": "المؤلف أو المحاضر",      // اختياري
-         "date": "2026-11-01",              // اختياري، تاريخ الإصدار
-         "pages": 48,                        // اختياري
-         "size_mb": 3.4,                     // اختياري
-         "category": "كتاب",                 // اختياري
-         "desc": "وصف قصير"                  // اختياري
-       }
-     ]
-   }
-   ------------------------------------------------------------------ */
+/* الإصدارات (PDF): كلها في publications.json، والملفات في مجلد publications/.
+   شكل العنصر:
+   { "title": "...", "file": "publications/x.pdf", "author": "...", "date": "2026-11-01",
+     "pages": 48, "size_mb": 3.4, "category": "كتاب", "desc": "..." }
+   المطلوب: title و file. الباقي اختياري. */
 
-let PUBLISHING = [];
+/* الصوتيات: audio.json، والملفات في مجلد audio/.
+   شكل العنصر:
+   { "title": "...", "file": "audio/x.mp3", "speaker": "...", "date": "2026-11-01",
+     "secs": 2430, "desc": "..." }  */
 
 /* ---------------- helpers ---------------- */
-const AR_DIGITS = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
-const ar = n => String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]);
+const AR = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+const ar = n => String(n).replace(/[0-9]/g, d => AR[+d]);
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function fmtDur(secs){
-  const m = Math.round(secs / 60);
-  const h = Math.floor(m / 60);
-  const mm = m % 60;
-  if (h) return ar(h) + ':' + String(mm).padStart(2, '0') + ' س';
-  return ar(m) + ' دقيقة';
+  const m = Math.round(secs / 60), h = Math.floor(m / 60), mm = m % 60;
+  return h ? ar(h) + ':' + ar(String(mm).padStart(2,'0')) + ' س' : ar(m) + ' دقيقة';
 }
 function fmtClock(secs){
   const m = Math.floor(secs / 60), s = secs % 60;
-  return ar(m) + ':' + ar(String(s).padStart(2, '0'));
+  return ar(m) + ':' + ar(String(s).padStart(2,'0'));
 }
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
-/* ---------------- stats ---------------- */
-const totalSecs = LECTURES.reduce((a, l) => a + l.secs, 0);
-const seriesCount = new Set(LECTURES.map(l => l.series)).size;
-document.getElementById('statLectures').textContent = ar(LECTURES.length);
-document.getElementById('statSeries').textContent = ar(seriesCount);
-const totalH = Math.floor(totalSecs / 3600), totalM = Math.round((totalSecs % 3600) / 60);
-document.getElementById('statHours').textContent = ar(totalH) + ':' + ar(String(totalM).padStart(2, '0'));
-document.getElementById('statPubs').textContent = ar(0);
+/* ---------------- tabs ---------------- */
+const TABS = ['about','lectures','audio','publications','contact'];
+const pill = document.getElementById('tabPill');
+const tabbar = document.querySelector('.tabbar');
 
-/* ---------------- filters ---------------- */
+function movePill(btn){
+  if (!btn) return;
+  const r = btn.getBoundingClientRect(), p = tabbar.getBoundingClientRect();
+  pill.style.width = r.width + 'px';
+  pill.style.transform = `translateX(${r.left - p.left - 4}px)`;
+}
+
+function showTab(name, push){
+  if (!TABS.includes(name)) name = 'about';
+  TABS.forEach(t => {
+    const btn = document.getElementById('tb-' + t);
+    const panel = document.getElementById('tab-' + t);
+    const on = t === name;
+    btn.setAttribute('aria-selected', String(on));
+    panel.hidden = !on;
+    if (on){
+      panel.classList.remove('entering');
+      void panel.offsetWidth;
+      panel.classList.add('entering');
+      requestAnimationFrame(() => staggerCards(panel));
+    }
+  });
+  movePill(document.getElementById('tb-' + name));
+  if (push) history.replaceState(null, '', '#' + name);
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+  const active = document.getElementById('tb-' + name);
+  if (active.scrollIntoView && tabbar.scrollWidth > tabbar.clientWidth){
+    active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+  }
+  observeReveals();
+}
+
+document.querySelectorAll('[data-tab]').forEach(el => {
+  el.addEventListener('click', e => {
+    e.preventDefault();
+    showTab(el.dataset.tab, true);
+  });
+});
+
+/* keyboard: arrows move between tabs */
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.addEventListener('keydown', e => {
+    const i = TABS.indexOf(btn.dataset.tab);
+    let j = null;
+    if (e.key === 'ArrowLeft') j = (i + 1) % TABS.length;
+    if (e.key === 'ArrowRight') j = (i - 1 + TABS.length) % TABS.length;
+    if (j === null) return;
+    e.preventDefault();
+    document.getElementById('tb-' + TABS[j]).focus();
+    showTab(TABS[j], true);
+  });
+});
+
+/* ---------------- reveal on scroll ---------------- */
+let io;
+function observeReveals(){
+  if (!('IntersectionObserver' in window) || reduce){
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('shown'));
+    return;
+  }
+  if (!io){
+    io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting){ en.target.classList.add('shown'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  }
+  document.querySelectorAll('.reveal:not(.shown)').forEach(el => io.observe(el));
+}
+
+function staggerCards(root){
+  const cards = (root || document).querySelectorAll('.card:not(.in)');
+  cards.forEach((c, i) => { c.style.setProperty('--i', Math.min(i, 8)); c.classList.add('in'); });
+}
+
+/* ---------------- counters ---------------- */
+function animateCount(el, to, isHours){
+  if (reduce){ el.textContent = isHours ? hoursText(to) : ar(to); return; }
+  const dur = 900, t0 = performance.now();
+  (function step(t){
+    const p = Math.min(1, (t - t0) / dur);
+    const eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = isHours ? hoursText(to * eased) : ar(Math.round(to * eased));
+    if (p < 1) requestAnimationFrame(step);
+  })(t0);
+}
+function hoursText(totalSecs){
+  const h = Math.floor(totalSecs / 3600), m = Math.round((totalSecs % 3600) / 60);
+  return ar(h) + ':' + ar(String(m).padStart(2,'0'));
+}
+
+const totalSecs = LECTURES.reduce((a, l) => a + l.secs, 0);
+let counted = false;
+function runCounters(){
+  if (counted) return;
+  counted = true;
+  const s = document.getElementById('stats');
+  if (!s) return;
+  const go = () => {
+    s.querySelectorAll('[data-count]').forEach(b => animateCount(b, +b.dataset.count, false));
+    const hb = s.querySelector('[data-hours]');
+    if (hb) animateCount(hb, totalSecs, true);
+  };
+  if ('IntersectionObserver' in window && !reduce){
+    const o = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)){ go(); o.disconnect(); }
+    }, { threshold: 0.3 });
+    o.observe(s);
+  } else go();
+}
+
+/* ---------------- parallax on the icon ---------------- */
+const heroLogo = document.getElementById('heroLogo');
+if (heroLogo && !reduce){
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = Math.min(window.scrollY, 600);
+      heroLogo.style.transform = `translateY(${y * 0.07}px) scale(${1 - y * 0.00004})`;
+      ticking = false;
+    });
+  }, { passive: true });
+}
+
+/* ---------------- filters + lecture cards ---------------- */
 const filtersEl = document.getElementById('filters');
+const gridEl = document.getElementById('lectureGrid');
+const emptyEl = document.getElementById('lectureEmpty');
+const qEl = document.getElementById('q');
+let activeSeries = 'all';
+
 const chips = [{ key: 'all', label: 'الكل' }].concat(
   Object.keys(SERIES).filter(k => LECTURES.some(l => l.series === k))
     .map(k => ({ key: k, label: SERIES[k].short }))
@@ -79,12 +194,6 @@ const chips = [{ key: 'all', label: 'الكل' }].concat(
 filtersEl.innerHTML = chips.map((c, i) =>
   `<button class="chip" type="button" data-key="${c.key}" aria-pressed="${i === 0}">${c.label}</button>`
 ).join('');
-
-/* ---------------- lecture cards ---------------- */
-const gridEl = document.getElementById('lectureGrid');
-const emptyEl = document.getElementById('lectureEmpty');
-const qEl = document.getElementById('q');
-let activeSeries = 'all';
 
 const sorted = LECTURES.slice().sort((a, b) =>
   (SERIES[a.series].order - SERIES[b.series].order) || (a.no - b.no));
@@ -105,7 +214,7 @@ function cardHTML(l){
   </button>`;
 }
 
-function render(){
+function renderLectures(){
   const q = qEl.value.trim();
   const list = sorted.filter(l =>
     (activeSeries === 'all' || l.series === activeSeries) &&
@@ -113,6 +222,7 @@ function render(){
   );
   gridEl.innerHTML = list.map(cardHTML).join('');
   emptyEl.classList.toggle('hidden', list.length > 0);
+  staggerCards(gridEl);
 }
 
 filtersEl.addEventListener('click', e => {
@@ -120,16 +230,16 @@ filtersEl.addEventListener('click', e => {
   if (!b) return;
   activeSeries = b.dataset.key;
   [...filtersEl.children].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
-  render();
+  renderLectures();
 });
-qEl.addEventListener('input', render);
-render();
+qEl.addEventListener('input', renderLectures);
+renderLectures();
 
-/* ---------------- publications ---------------- */
+/* ---------------- publications + audio from JSON ---------------- */
 function pubCard(p){
   const meta = [p.author, p.pages ? ar(p.pages) + ' صفحة' : '', p.size_mb ? ar(p.size_mb) + ' ميجا' : '']
     .filter(Boolean).join(' · ');
-  return `<a class="card pub" href="${p.file}" target="_blank" rel="noopener">
+  return `<a class="card pub in" href="${p.file}" target="_blank" rel="noopener">
     <span class="card-body">
       <span class="card-series">${p.category || 'إصدار'}</span>
       <span class="card-title">${p.title}</span>
@@ -138,23 +248,43 @@ function pubCard(p){
     </span>
   </a>`;
 }
-
-async function loadPublications(){
-  try{
-    const res = await fetch('publications.json', { cache: 'no-store' });
-    if (!res.ok) return;
-    const data = await res.json();
-    PUBLISHING = (data.items || []).filter(p => p && p.title && p.file);
-  }catch(e){ PUBLISHING = []; }
-
-  const n = PUBLISHING.length;
-  document.getElementById('statPubs').textContent = ar(n);
-  document.getElementById('pubEmpty').classList.toggle('hidden', n > 0);
-  const pg = document.getElementById('pubGrid');
-  pg.classList.toggle('hidden', n === 0);
-  if (n) pg.innerHTML = PUBLISHING.map(pubCard).join('');
+function audioCard(a){
+  const meta = [a.speaker, a.secs ? fmtDur(a.secs) : ''].filter(Boolean).join(' · ');
+  return `<div class="card audio-card in">
+    <div class="card-body">
+      <span class="card-series">محاضرة صوتية</span>
+      <span class="card-title">${a.title}</span>
+      ${a.desc ? `<span class="pub-desc">${a.desc}</span>` : ''}
+      <span class="card-meta">${meta ? `<span>${meta}</span>` : ''}</span>
+      <audio controls preload="none" src="${a.file}"></audio>
+    </div>
+  </div>`;
 }
-loadPublications();
+
+async function loadJSON(path){
+  try{
+    const r = await fetch(path, { cache: 'no-store' });
+    if (!r.ok) return [];
+    const d = await r.json();
+    return (d.items || []).filter(Boolean);
+  }catch(e){ return []; }
+}
+
+(async function loadContent(){
+  const pubs = (await loadJSON('publications.json')).filter(p => p.title && p.file);
+  const auds = (await loadJSON('audio.json')).filter(a => a.title && a.file);
+
+  const sp = document.getElementById('statPubs');
+  if (sp){ sp.dataset.count = pubs.length; if (!counted) sp.textContent = ar(pubs.length); }
+  document.getElementById('pubEmpty').classList.toggle('hidden', pubs.length > 0);
+  const pg = document.getElementById('pubGrid');
+  pg.classList.toggle('hidden', pubs.length === 0);
+  if (pubs.length) pg.innerHTML = pubs.map(pubCard).join('');
+
+  document.getElementById('audioEmpty').classList.toggle('hidden', auds.length > 0);
+  const ag = document.getElementById('audioGrid');
+  if (auds.length) ag.innerHTML = auds.map(audioCard).join('');
+})();
 
 /* ---------------- player modal ---------------- */
 const modal = document.getElementById('modal');
@@ -183,10 +313,17 @@ function closePlayer(){
 }
 gridEl.addEventListener('click', e => {
   const c = e.target.closest('.card');
-  if (c) openPlayer(c.dataset.id);
+  if (c && c.dataset.id) openPlayer(c.dataset.id);
 });
 document.getElementById('modalClose').addEventListener('click', closePlayer);
 modal.addEventListener('click', e => { if (e.target === modal) closePlayer(); });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape' && !modal.classList.contains('hidden')) closePlayer();
 });
+
+/* ---------------- boot ---------------- */
+showTab((location.hash || '#about').slice(1), false);
+window.addEventListener('resize', () => movePill(document.querySelector('.tab[aria-selected="true"]')));
+window.addEventListener('load', () => movePill(document.querySelector('.tab[aria-selected="true"]')));
+observeReveals();
+runCounters();
