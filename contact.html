@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -140,6 +140,22 @@
   </div>
 </footer>
 
+<div class="pdf-ov hidden" id="pdfOv" role="dialog" aria-modal="true" aria-label="عارض الإصدار">
+  <div class="pdf-bar">
+    <b id="pdfTitle"></b>
+    <div class="pdf-tools">
+      <button type="button" data-pdf-prev aria-label="الصفحة السابقة">‹</button>
+      <span class="pdf-count" id="pdfCount">١ / ١</span>
+      <button type="button" data-pdf-next aria-label="الصفحة التالية">›</button>
+      <button type="button" data-pdf-zoom-out aria-label="تصغير">−</button>
+      <button type="button" data-pdf-zoom-in aria-label="تكبير">+</button>
+      <a id="pdfDl" href="#" download aria-label="تنزيل الملف">تنزيل</a>
+      <button type="button" id="pdfClose" aria-label="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="pdf-stage" id="pdfStage"><canvas id="pdfCanvas"></canvas></div>
+</div>
+
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="مشغّل المحاضرة">
   <div class="modal-box">
     <div class="player" id="player"></div>
@@ -152,6 +168,6 @@
   </div>
 </div>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

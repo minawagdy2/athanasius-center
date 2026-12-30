@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -285,13 +285,13 @@
     <div class="wrap section-block">
       <div class="sec-head reveal"><h2>أحدث الإصدارات</h2><div class="ornament small"><span></span><i>✦</i><span></span></div><p class="sec-sub">كتب وملازم المركز بصيغة PDF.</p></div>
       <div class="grid pub-grid">
-      <a class="card pub in" href="https://t.me/minawagyd/3" target="_blank" rel="noopener">
+      <a class="card pub in" href="اهمية العقيدة.pdf" data-pdf="اهمية العقيدة.pdf" data-title="اهمية العقيدة" target="_blank" rel="noopener">
         <span class="card-body">
           <span class="card-series">العقيدة</span>
           <span class="card-title">اهمية العقيدة</span>
           
           <span class="card-meta"><span>٤٠٧ كيلوبايت</span></span>
-          <span class="card-tag">على التليجرام</span>
+          <span class="card-tag live">افتح PDF</span>
         </span>
       </a>
 <a class="card pub in" href="https://t.me/minawagyd/4" target="_blank" rel="noopener">
@@ -346,15 +346,20 @@
     <div class="wrap section-block">
       <div class="sec-head reveal"><h2>أحدث الصوتيات</h2><div class="ornament small"><span></span><i>✦</i><span></span></div><p class="sec-sub">تسجيلات صوتية من أرشيف المركز.</p></div>
       <div class="grid">
-      <a class="card audio-card in" href="https://t.me/minawagyd/57" target="_blank" rel="noopener">
+      <div class="card audio-card in" data-src="test_32.mp3" data-title="تسجيل صوتي · منشور ٥٧">
         <span class="card-body">
           <span class="card-series">محاضرة صوتية</span>
           <span class="card-title">تسجيل صوتي · منشور ٥٧</span>
           
-          <span class="card-meta"></span>
-          <span class="card-tag">اسمعها على التليجرام</span>
+          <span class="card-meta"><span>٣٠ دقيقة</span></span>
+          <span class="pl">
+          <button class="pp" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <span class="track"><input type="range" min="0" max="0" value="0" step="0.1" aria-label="موضع التشغيل"></span>
+          <span class="ptime">٠:٠٠ / ٠:٠٠</span>
+          <button class="prate" type="button" aria-label="سرعة التشغيل">١×</button>
         </span>
-      </a>
+        </span>
+      </div>
 <a class="card audio-card in" href="https://t.me/minawagyd/59" target="_blank" rel="noopener">
         <span class="card-body">
           <span class="card-series">محاضرة صوتية</span>
@@ -432,6 +437,22 @@
   </div>
 </footer>
 
+<div class="pdf-ov hidden" id="pdfOv" role="dialog" aria-modal="true" aria-label="عارض الإصدار">
+  <div class="pdf-bar">
+    <b id="pdfTitle"></b>
+    <div class="pdf-tools">
+      <button type="button" data-pdf-prev aria-label="الصفحة السابقة">‹</button>
+      <span class="pdf-count" id="pdfCount">١ / ١</span>
+      <button type="button" data-pdf-next aria-label="الصفحة التالية">›</button>
+      <button type="button" data-pdf-zoom-out aria-label="تصغير">−</button>
+      <button type="button" data-pdf-zoom-in aria-label="تكبير">+</button>
+      <a id="pdfDl" href="#" download aria-label="تنزيل الملف">تنزيل</a>
+      <button type="button" id="pdfClose" aria-label="إغلاق">✕</button>
+    </div>
+  </div>
+  <div class="pdf-stage" id="pdfStage"><canvas id="pdfCanvas"></canvas></div>
+</div>
+
 <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-label="مشغّل المحاضرة">
   <div class="modal-box">
     <div class="player" id="player"></div>
@@ -444,6 +465,6 @@
   </div>
 </div>
 
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

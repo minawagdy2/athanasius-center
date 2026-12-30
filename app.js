@@ -159,3 +159,197 @@ if (modal){
 staggerCards(document);
 observeReveals();
 runCounters();
+
+/* =====================================================================
+   مشغّل صوت واحد لكل الصفحة، وعارض PDF جوه الصفحة.
+   ===================================================================== */
+
+/* ---------------- audio player ---------------- */
+const audio = new Audio();
+audio.preload = 'none';
+let currentCard = null;
+let rate = 1;
+
+const RATES = [1, 1.25, 1.5, 2];
+const rateLabel = r => (r === 1 ? '١×' : ar(String(r).replace('.', '٫')) + '×');
+
+function fmt(sec){
+  if (!isFinite(sec) || sec < 0) sec = 0;
+  const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return ar(m) + ':' + ar(String(s).padStart(2, '0'));
+}
+
+function setIcon(card, playing){
+  const b = card.querySelector('.pp');
+  b.innerHTML = playing
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+  b.setAttribute('aria-label', playing ? 'إيقاف مؤقت' : 'تشغيل');
+  card.classList.toggle('playing', playing);
+}
+
+function updateTime(card){
+  const r = card.querySelector('input[type=range]');
+  const t = card.querySelector('.ptime');
+  const d = isFinite(audio.duration) ? audio.duration : 0;
+  if (r){
+    r.max = d || 0;
+    if (document.activeElement !== r) r.value = audio.currentTime || 0;
+    r.style.setProperty('--p', (d ? (100 * (audio.currentTime || 0) / d) : 0) + '%');
+  }
+  if (t) t.textContent = fmt(audio.currentTime) + ' / ' + fmt(d);
+}
+
+function playCard(card){
+  const src = card.dataset.src;
+  if (!src) return;
+  if (currentCard === card){
+    if (audio.paused){ audio.play().catch(()=>{}); setIcon(card, true); }
+    else { audio.pause(); setIcon(card, false); }
+    return;
+  }
+  if (currentCard){ setIcon(currentCard, false); }
+  currentCard = card;
+  audio.src = src;
+  audio.playbackRate = rate;
+  audio.play().catch(()=>{});
+  setIcon(card, true);
+  updateTime(card);
+  if ('mediaSession' in navigator){
+    const title = card.querySelector('.card-title')?.textContent || '';
+    const artist = card.querySelector('.card-meta')?.textContent || 'مركز القديس البابا اثناسيوس الرسولي';
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title, artist, album: 'محاضرات المركز',
+      artwork: [{ src: 'logo.png', sizes: '512x512', type: 'image/png' }]
+    });
+    navigator.mediaSession.setActionHandler('play', () => { audio.play(); setIcon(card, true); });
+    navigator.mediaSession.setActionHandler('pause', () => { audio.pause(); setIcon(card, false); });
+    navigator.mediaSession.setActionHandler('seekbackward', () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
+    navigator.mediaSession.setActionHandler('seekforward', () => { audio.currentTime = Math.min(audio.duration || 0, audio.currentTime + 30); });
+    navigator.mediaSession.setActionHandler('seekto', e => { if (e.seekTime != null) audio.currentTime = e.seekTime; });
+  }
+}
+
+document.addEventListener('click', e => {
+  const pp = e.target.closest('.pp');
+  if (pp){ e.preventDefault(); playCard(pp.closest('.audio-card')); return; }
+  const rt = e.target.closest('.prate');
+  if (rt){
+    e.preventDefault();
+    const i = (RATES.indexOf(rate) + 1) % RATES.length;
+    rate = RATES[i];
+    audio.playbackRate = rate;
+    document.querySelectorAll('.prate').forEach(b => { b.textContent = rateLabel(rate); });
+    return;
+  }
+});
+
+document.addEventListener('input', e => {
+  const r = e.target.closest('.audio-card input[type=range]');
+  if (!r) return;
+  const card = r.closest('.audio-card');
+  const d = audio.duration || 0;
+  if (currentCard !== card) playCard(card);
+  if (d) audio.currentTime = (r.value / r.max) * d;
+  r.style.setProperty('--p', (100 * r.value / (r.max || 1)) + '%');
+});
+
+audio.addEventListener('loadedmetadata', () => { if (currentCard) updateTime(currentCard); });
+audio.addEventListener('timeupdate', () => { if (currentCard) updateTime(currentCard); });
+audio.addEventListener('ended', () => { if (currentCard){ setIcon(currentCard, false); updateTime(currentCard); } });
+
+/* ---------------- pdf viewer ---------------- */
+let pdfjsReady = null;
+function loadPdfjs(){
+  if (pdfjsReady) return pdfjsReady;
+  pdfjsReady = new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = () => {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      res(window.pdfjsLib);
+    };
+    s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  return pdfjsReady;
+}
+
+const ov = document.getElementById('pdfOv');
+const stage = document.getElementById('pdfStage');
+const canvas = document.getElementById('pdfCanvas');
+const cnt = document.getElementById('pdfCount');
+const pdfTitle = document.getElementById('pdfTitle');
+const pdfDl = document.getElementById('pdfDl');
+let pdfDoc = null, pdfPage = 1, pdfScale = 1.15, pdfKey = '';
+
+function pdfStore(key, page){ try{ localStorage.setItem('pdf:' + key, page); }catch(e){} }
+function pdfLoad(key){ try{ return +localStorage.getItem('pdf:' + key) || 1; }catch(e){ return 1; } }
+
+async function pdfRender(){
+  if (!pdfDoc) return;
+  const page = await pdfDoc.getPage(pdfPage);
+  const vp = page.getViewport({ scale: pdfScale * (window.devicePixelRatio > 1 ? Math.min(window.devicePixelRatio, 2) : 1) });
+  canvas.width = vp.width; canvas.height = vp.height;
+  canvas.style.width = (vp.width / (window.devicePixelRatio > 1 ? Math.min(window.devicePixelRatio, 2) : 1)) + 'px';
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  cnt.textContent = ar(pdfPage) + ' / ' + ar(pdfDoc.numPages);
+  pdfStore(pdfKey, pdfPage);
+}
+
+async function openPdf(url, title){
+  if (!ov) return;
+  ov.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  pdfKey = url;
+  pdfTitle.textContent = title || '';
+  pdfDl.href = url;
+  cnt.textContent = '…';
+  stage.querySelector('.pdf-loading')?.remove();
+  canvas.style.display = 'none';
+  const note = document.createElement('div');
+  note.className = 'pdf-loading';
+  note.textContent = 'بيتفتح…';
+  stage.appendChild(note);
+  try{
+    const lib = await loadPdfjs();
+    pdfDoc = await lib.getDocument(url).promise;
+    pdfPage = Math.min(Math.max(1, pdfLoad(url)), pdfDoc.numPages);
+    note.remove();
+    canvas.style.display = 'block';
+    await pdfRender();
+    stage.scrollTop = 0;
+  }catch(err){
+    note.textContent = 'الملف مش راضي يتفتح. جرّب تنزّله.';
+  }
+}
+
+function closePdf(){
+  if (!ov) return;
+  ov.classList.add('hidden');
+  document.body.style.overflow = '';
+  pdfDoc = null;
+}
+
+document.addEventListener('click', e => {
+  const open = e.target.closest('[data-pdf]');
+  if (open){
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openPdf(open.dataset.pdf, open.dataset.title || open.textContent.trim());
+    return;
+  }
+  if (e.target.closest('#pdfClose')) { e.preventDefault(); closePdf(); return; }
+  if (e.target.closest('[data-pdf-next]')) { e.preventDefault(); if (pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); stage.scrollTop = 0; } return; }
+  if (e.target.closest('[data-pdf-prev]')) { e.preventDefault(); if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); stage.scrollTop = 0; } return; }
+  if (e.target.closest('[data-pdf-zoom-in]')) { e.preventDefault(); pdfScale = Math.min(3, pdfScale + .2); pdfRender(); return; }
+  if (e.target.closest('[data-pdf-zoom-out]')) { e.preventDefault(); pdfScale = Math.max(.5, pdfScale - .2); pdfRender(); return; }
+});
+
+document.addEventListener('keydown', e => {
+  if (!ov || ov.classList.contains('hidden')) return;
+  if (e.key === 'Escape') closePdf();
+  if (e.key === 'ArrowLeft' && pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); }
+  if (e.key === 'ArrowRight' && pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); }
+});
