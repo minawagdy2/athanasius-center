@@ -281,7 +281,7 @@ async function loadJSON(path){
   const auds = (await loadJSON('audio.json')).filter(a => a.title && (a.file || a.post));
 
   const sp = document.getElementById('statPubs');
-  if (sp){ sp.dataset.count = pubs.length; if (!counted) sp.textContent = ar(pubs.length); }
+  if (sp){ sp.dataset.count = pubs.length; sp.textContent = ar(pubs.length); }
   document.getElementById('pubEmpty').classList.toggle('hidden', pubs.length > 0);
   const pg = document.getElementById('pubGrid');
   pg.classList.toggle('hidden', pubs.length === 0);
