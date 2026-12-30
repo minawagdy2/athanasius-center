@@ -57,7 +57,7 @@ function fmtDur(secs){
 }
 function fmtClock(secs){
   const m = Math.floor(secs / 60), s = secs % 60;
-  return ar(m) + ':' + String(s).padStart(2, '0');
+  return ar(m) + ':' + ar(String(s).padStart(2, '0'));
 }
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
@@ -66,7 +66,8 @@ const totalSecs = LECTURES.reduce((a, l) => a + l.secs, 0);
 const seriesCount = new Set(LECTURES.map(l => l.series)).size;
 document.getElementById('statLectures').textContent = ar(LECTURES.length);
 document.getElementById('statSeries').textContent = ar(seriesCount);
-document.getElementById('statHours').textContent = ar(Math.round(totalSecs / 3600));
+const totalH = Math.floor(totalSecs / 3600), totalM = Math.round((totalSecs % 3600) / 60);
+document.getElementById('statHours').textContent = ar(totalH) + ':' + ar(String(totalM).padStart(2, '0'));
 document.getElementById('statPubs').textContent = ar(0);
 
 /* ---------------- filters ---------------- */
