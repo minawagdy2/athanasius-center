@@ -338,7 +338,8 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   border:2px solid #faf6ee;margin-top:-5px;box-shadow:0 1px 4px rgba(31,21,18,.25);
 }
 .track input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:var(--maroon);border:2px solid #faf6ee}
-.ptime{flex:none;font-size:12px;color:var(--muted);direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums;min-width:74px;text-align:center}
+.ptime{flex:none;display:inline-flex;flex-direction:row;direction:ltr;gap:3px;align-items:center;justify-content:center;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:78px}
+.ptime .cur{color:var(--maroon);font-weight:600}
 .prate{
   flex:none;border:1px solid var(--line-2);background:transparent;color:var(--maroon);
   border-radius:999px;padding:4px 9px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;

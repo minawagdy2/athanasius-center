@@ -171,7 +171,7 @@ let currentCard = null;
 let rate = 1;
 
 const RATES = [1, 1.25, 1.5, 2];
-const rateLabel = r => (r === 1 ? '١×' : ar(String(r).replace('.', '٫')) + '×');
+const rateLabel = r => (r === 1 ? '1×' : String(r).replace('.', '٫') + '×');
 
 function fmt(sec){
   if (!isFinite(sec) || sec < 0) sec = 0;
@@ -197,7 +197,10 @@ function updateTime(card){
     if (document.activeElement !== r) r.value = audio.currentTime || 0;
     r.style.setProperty('--p', (d ? (100 * (audio.currentTime || 0) / d) : 0) + '%');
   }
-  if (t) t.textContent = fmt(audio.currentTime) + ' / ' + fmt(d);
+  if (t){ const cur = t.querySelector('.cur'), tot = t.querySelector('.tot');
+    if (cur) cur.textContent = fmt(audio.currentTime);
+    if (tot) tot.textContent = fmt(d);
+    else t.textContent = fmt(audio.currentTime) + ' / ' + fmt(d); }
 }
 
 function playCard(card){
