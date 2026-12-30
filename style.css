@@ -263,6 +263,7 @@ h1,h2,h3{font-family:'Baloo','Cairo',sans-serif;line-height:1.35;margin:0}
 
 /* ---------- responsive ---------- */
 @media (max-width:900px){
+  .section{scroll-margin-top:128px}
   .hero-in{grid-template-columns:1fr;gap:8px}
   .hero-art{order:-1;min-height:230px}
   .hero-logo{width:min(210px,58%)}
