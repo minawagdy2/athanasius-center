@@ -341,7 +341,7 @@ function showImg(){
   img.style.display = 'block';
   img.style.width = (imgZoom * 100) + '%';
   img.style.maxWidth = 'none';
-  img.src = imgDir + pdfPage + '.webp';
+  img.src = imgDir + pdfPage + '.jpg';
   cnt.textContent = ar(pdfPage) + ' / ' + ar(imgCount);
   pdfStore(imgDir, pdfPage);
   stage.scrollTop = 0;
