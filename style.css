@@ -137,7 +137,8 @@ h1,h2,h3{font-family:'Baloo','Cairo',sans-serif;line-height:1.35;margin:0}
 .sec-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
 .sec-head h2{font-size:clamp(23px,3.4vw,31px);color:var(--brown-900)}
 .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-500),rgba(201,162,39,0));min-width:40px}
-.sec-sub{margin:2px 0 26px;color:var(--muted);font-size:15px;max-width:70ch}
+.sec-sub{flex:1 1 100%;margin:12px 0 0;color:var(--muted);font-size:15px;max-width:78ch}
+.section .sec-head{margin-bottom:26px}
 
 /* ---------- about ---------- */
 .about-card{
