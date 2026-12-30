@@ -287,6 +287,7 @@ const cnt = document.getElementById('pdfCount');
 const pdfTitle = document.getElementById('pdfTitle');
 const pdfDl = document.getElementById('pdfDl');
 let pdfDoc = null, pdfPage = 1, pdfScale = 1.15, pdfKey = '';
+let imgMode = false, imgDir = '', imgCount = 0, imgZoom = 1;
 
 function pdfStore(key, page){ try{ localStorage.setItem('pdf:' + key, page); }catch(e){} }
 function pdfLoad(key){ try{ return +localStorage.getItem('pdf:' + key) || 1; }catch(e){ return 1; } }
@@ -334,14 +335,50 @@ async function openPdf(url, title){
   }
 }
 
+function showImg(){
+  let img = document.getElementById('pdfImg');
+  if (!img){ img = document.createElement('img'); img.id = 'pdfImg'; img.alt = ''; stage.appendChild(img); }
+  img.style.display = 'block';
+  img.style.width = (imgZoom * 100) + '%';
+  img.style.maxWidth = 'none';
+  img.src = imgDir + pdfPage + '.webp';
+  cnt.textContent = ar(pdfPage) + ' / ' + ar(imgCount);
+  pdfStore(imgDir, pdfPage);
+  stage.scrollTop = 0;
+}
+
+function openImg(dir, count, title, dl){
+  if (!ov) return;
+  ov.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  imgMode = true; imgDir = dir; imgCount = count; imgZoom = 1;
+  pdfDoc = null;
+  pdfTitle.textContent = title || '';
+  pdfDl.href = dl || '#';
+  canvas.style.display = 'none';
+  stage.querySelector('.pdf-loading')?.remove();
+  pdfPage = Math.min(Math.max(1, pdfLoad(dir)), count);
+  showImg();
+}
+
 function closePdf(){
   if (!ov) return;
   ov.classList.add('hidden');
   document.body.style.overflow = '';
   pdfDoc = null;
+  imgMode = false;
+  const im = document.getElementById('pdfImg'); if (im) im.style.display = 'none';
 }
 
 document.addEventListener('click', e => {
+  const openImgEl = e.target.closest('[data-pdf-img]');
+  if (openImgEl){
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    openImg(openImgEl.dataset.pdfImg, +openImgEl.dataset.pages || 1,
+            openImgEl.dataset.title || openImgEl.textContent.trim(), openImgEl.dataset.pdf || '');
+    return;
+  }
   const open = e.target.closest('[data-pdf]');
   if (open){
     if (e.metaKey || e.ctrlKey || e.shiftKey) return;
@@ -350,15 +387,15 @@ document.addEventListener('click', e => {
     return;
   }
   if (e.target.closest('#pdfClose')) { e.preventDefault(); closePdf(); return; }
-  if (e.target.closest('[data-pdf-next]')) { e.preventDefault(); if (pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); stage.scrollTop = 0; } return; }
-  if (e.target.closest('[data-pdf-prev]')) { e.preventDefault(); if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); stage.scrollTop = 0; } return; }
-  if (e.target.closest('[data-pdf-zoom-in]')) { e.preventDefault(); pdfScale = Math.min(3, pdfScale + .2); pdfRender(); return; }
-  if (e.target.closest('[data-pdf-zoom-out]')) { e.preventDefault(); pdfScale = Math.max(.5, pdfScale - .2); pdfRender(); return; }
+  if (e.target.closest('[data-pdf-next]')) { e.preventDefault(); if (imgMode){ if (pdfPage < imgCount){ pdfPage++; showImg(); } } else if (pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); stage.scrollTop = 0; } return; }
+  if (e.target.closest('[data-pdf-prev]')) { e.preventDefault(); if (imgMode){ if (pdfPage > 1){ pdfPage--; showImg(); } } else if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); stage.scrollTop = 0; } return; }
+  if (e.target.closest('[data-pdf-zoom-in]')) { e.preventDefault(); if (imgMode){ imgZoom = Math.min(3, imgZoom + .2); showImg(); } else { pdfScale = Math.min(3, pdfScale + .2); pdfRender(); } return; }
+  if (e.target.closest('[data-pdf-zoom-out]')) { e.preventDefault(); if (imgMode){ imgZoom = Math.max(.5, imgZoom - .2); showImg(); } else { pdfScale = Math.max(.5, pdfScale - .2); pdfRender(); } return; }
 });
 
 document.addEventListener('keydown', e => {
   if (!ov || ov.classList.contains('hidden')) return;
   if (e.key === 'Escape') closePdf();
-  if (e.key === 'ArrowLeft' && pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); }
-  if (e.key === 'ArrowRight' && pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); }
+  if (e.key === 'ArrowLeft'){ if (imgMode && pdfPage < imgCount){ pdfPage++; showImg(); } else if (pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); } }
+  if (e.key === 'ArrowRight'){ if (imgMode && pdfPage > 1){ pdfPage--; showImg(); } else if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); } }
 });
