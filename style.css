@@ -49,9 +49,8 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .head-inner{display:flex;align-items:center;justify-content:center;gap:22px}
 .crest-link{flex:none;display:block}
 .crest{
-  width:92px;height:92px;border-radius:50%;background:#fff;
-  box-shadow:0 0 0 1px var(--line-2),0 2px 10px rgba(31,21,18,.06);
-  transition:transform .3s var(--ease);
+  width:auto;height:92px;object-fit:contain;border-radius:0;background:none;
+  box-shadow:none;transition:transform .3s var(--ease);
 }
 .crest-link:hover .crest{transform:scale(1.02)}
 .wordmark{text-align:right}
@@ -99,6 +98,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 
 .hero{padding:64px 0 34px;text-align:center;background:transparent}
 .hero-in{max-width:840px}
+.hero-mark{display:block;width:auto;height:132px;margin:0 auto 18px}
 .eyebrow{
   font-size:13px;color:var(--gold);font-weight:700;margin-bottom:16px;
 }
@@ -272,7 +272,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 /* ---------------- footer ---------------- */
 .foot{background:var(--maroon);color:#e7d9bf;padding:44px 0 40px;text-align:center;margin-top:20px}
 .foot-in{display:flex;flex-direction:column;align-items:center;gap:10px}
-.foot-crest{width:58px;height:58px;border-radius:50%;background:#fff;padding:2px}
+.foot-crest{width:auto;height:58px;object-fit:contain;border-radius:0;background:none;padding:0}
 .foot-name{margin:6px 0 0;font-family:'Amiri',serif;font-size:18px;color:#f3ead8}
 .foot-lat{margin:0;font-size:10px;letter-spacing:.24em;color:var(--gold-soft);text-transform:uppercase}
 
@@ -301,10 +301,11 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 /* ---------------- responsive ---------------- */
 @media (max-width:900px){
   .head-inner{gap:16px}
-  .crest{width:70px;height:70px}
+  .crest{height:78px}
   .tab{padding:13px 16px;font-size:14px}
   .tabbar{justify-content:flex-start}
-  .hero{padding:44px 0 28px}
+  .hero{padding:40px 0 28px}
+  .hero-mark{height:112px;margin-bottom:14px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stats li:nth-child(3){border-inline-start:0}
   .stats li:nth-child(n+3){border-top:1px solid var(--line)}
