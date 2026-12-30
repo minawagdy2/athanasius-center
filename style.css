@@ -98,14 +98,14 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .panel.entering{animation:panelIn .3s var(--ease) both}
 
 /* ---------------- hero with the standing figure ---------------- */
-.hero-grid{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:center;max-width:1040px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:44px;align-items:center;max-width:1010px}
 .hero-in.hero-grid{max-width:1040px}
 .hero-copy{min-width:0}
 .hero-figure{position:relative;justify-self:center;display:grid;place-items:center;padding:6px}
-.hero-figure img{position:relative;z-index:1;width:236px;height:auto;display:block}
+.hero-figure img{position:relative;z-index:1;width:200px;height:auto;display:block}
 .hero-glow{
   position:absolute;left:50%;top:42%;width:128%;aspect-ratio:1;transform:translate(-50%,-50%);
-  background:radial-gradient(circle,rgba(169,133,60,.32) 0%,rgba(169,133,60,.16) 44%,rgba(169,133,60,0) 68%);
+  background:radial-gradient(circle,rgba(169,133,60,.34) 0%,rgba(169,133,60,.17) 44%,rgba(169,133,60,0) 68%);
   border-radius:50%;filter:blur(2px);z-index:0;
 }
 
@@ -235,14 +235,14 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .cross-field,.cross-shimmer{
   position:fixed;inset:0;z-index:-1;pointer-events:none;
   background-image:url(pattern.png);
-  background-size:64px 64px;background-repeat:repeat;
+  background-size:56px 56px;background-repeat:repeat;
 }
-.cross-field{opacity:.05}
+.cross-field{opacity:.045}
 @supports ((-webkit-mask-image:none) or (mask-image:none)){
   .cross-shimmer{
     background-image:none;opacity:1;
     -webkit-mask-image:url(pattern.png);mask-image:url(pattern.png);
-    -webkit-mask-size:64px 64px;mask-size:64px 64px;
+    -webkit-mask-size:56px 56px;mask-size:56px 56px;
     -webkit-mask-repeat:repeat;mask-repeat:repeat;
     overflow:hidden;
   }
@@ -256,7 +256,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 
 /* زخرفة خفيفة على القسم العنابي */
 .site-foot{position:relative;isolation:isolate}
-.site-foot::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url(pattern.png);background-size:64px 64px;opacity:.09;pointer-events:none}
+.site-foot::before{content:"";position:absolute;inset:0;z-index:-1;background-image:url(pattern.png);background-size:56px 56px;opacity:.085;pointer-events:none}
 
 /* ---------------- notices ---------------- */
 .notice{
