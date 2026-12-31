@@ -132,7 +132,8 @@
       "file": "files/pdf/pdf-014.pdf",
       "imgdir": "files/pubimg/014/",
       "post": "https://t.me/minawagyd/16",
-      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5-1.jpg"
+      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5-1.jpg",
+      "imgpos": "top"
     },
     {
       "title": "ليتورجية القداس الالهي 1",
@@ -143,7 +144,8 @@
       "file": "files/pdf/pdf-015.pdf",
       "imgdir": "files/pubimg/015/",
       "post": "https://t.me/minawagyd/17",
-      "image": "/assets/cards/v2/1218f84ba541375f3883e3cab9284528.jpg"
+      "image": "/assets/cards/v2/1218f84ba541375f3883e3cab9284528.jpg",
+      "imgpos": "bottom"
     },
     {
       "title": "طبيعة المسيح",
@@ -550,7 +552,7 @@
       "file": "files/pdf/pdf-055.pdf",
       "imgdir": "files/pubimg/055/",
       "post": "https://t.me/minawagyd/58",
-      "image": "/assets/cards/v2/acda9a125b1869a5103f24c6db4078ca.jpg"
+      "image": "/assets/cards/v2/a3434e2e5a657e59f70af9c5d0607d5c.jpg"
     },
     {
       "title": "المسيحية والجسد",
