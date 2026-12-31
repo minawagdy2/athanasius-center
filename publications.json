@@ -121,7 +121,8 @@
       "file": "files/pdf/pdf-013.pdf",
       "imgdir": "files/pubimg/013/",
       "post": "https://t.me/minawagyd/15",
-      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5.jpg"
+      "image": "/assets/cards/v2/fe1ff06640b3f927e58ad98647a20c91-1.jpg",
+      "imgpos": "top"
     },
     {
       "title": "اكرام القديسين واجسادهم",
@@ -132,11 +133,11 @@
       "file": "files/pdf/pdf-014.pdf",
       "imgdir": "files/pubimg/014/",
       "post": "https://t.me/minawagyd/16",
-      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5-1.jpg",
+      "image": "/assets/cards/v2/fe1ff06640b3f927e58ad98647a20c91.jpg",
       "imgpos": "top"
     },
     {
-      "title": "ليتورجية القداس الالهي 1",
+      "title": "ليتورجية القداس الالهي",
       "section": "الطقس والأسرار",
       "date": "2026-12-30",
       "size": "927.4 KB",
@@ -145,7 +146,7 @@
       "imgdir": "files/pubimg/015/",
       "post": "https://t.me/minawagyd/17",
       "image": "/assets/cards/v2/1218f84ba541375f3883e3cab9284528.jpg",
-      "imgpos": "bottom"
+      "imgpos": "lower"
     },
     {
       "title": "طبيعة المسيح",
