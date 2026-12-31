@@ -33,9 +33,9 @@ content:
           - name: imgpos
             label: موضع الصورة
             type: select
-            placeholder: "زي ما هي (وسط لفوق شوية)"
             description: "الشريط اللي فوق الكارت عريض وقصير، فالصورة بتتقص. اختار الجزء اللي يبان: فوق، وسط، تحت. وأحسن مقاس ترفعه ١٢٠٠×٤٥٠ أو أعرض، وخلي اللي يهمك في نصها."
             options:
+              placeholder: "زي ما هي (وسط لفوق شوية)"
               values:
                 - {value: top, label: فوق}
                 - {value: upper, label: فوق شوية}
@@ -70,9 +70,9 @@ content:
           - name: imgpos
             label: موضع الصورة
             type: select
-            placeholder: "زي ما هي (وسط لفوق شوية)"
             description: "الشريط اللي فوق الكارت عريض وقصير، فالصورة بتتقص. اختار الجزء اللي يبان: فوق، وسط، تحت. وأحسن مقاس ترفعه ١٢٠٠×٤٥٠ أو أعرض، وخلي اللي يهمك في نصها."
             options:
+              placeholder: "زي ما هي (وسط لفوق شوية)"
               values:
                 - {value: top, label: فوق}
                 - {value: upper, label: فوق شوية}
