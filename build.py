@@ -99,9 +99,10 @@ def pub_card(p):
     else:
         tag = '<span class="card-tag">على التليجرام</span>'
         extra = ""
-    return f'''<a class="card pub in" href="{e(href)}"{extra} target="_blank" rel="noopener">
+    sec = p.get("section")
+    return f'''<a class="card pub in" href="{e(href)}"{extra} data-section="{e(sec or "")}" target="_blank" rel="noopener">
         <span class="card-body">
-          <span class="card-series">{e(p.get("category") or "إصدار")}</span>
+          <span class="card-series">{e(sec or p.get("category") or "إصدار")}</span>
           <span class="card-title">{e(p["title"])}</span>
           {desc}
           <span class="card-meta">{f"<span>{e(meta)}</span>" if meta else ""}</span>
@@ -120,24 +121,38 @@ def audio_card(a):
           <span class="ptime"><span class="cur">٠:٠٠</span><span class="sep">/</span><span class="tot">٠:٠٠</span></span>
           <button class="prate" type="button" dir="ltr" aria-label="سرعة التشغيل">1×</button>
         </span>'''
-        return f'''<div class="card audio-card in" data-src="{e(a["file"])}" data-title="{e(a["title"])}">
+        return f'''<div class="card audio-card in" data-src="{e(a["file"])}" data-title="{e(a["title"])}" data-section="{e(a.get("section") or "")}">
         <span class="card-body">
-          <span class="card-series">{e(a.get("series") or "محاضرة صوتية")}</span>
+          <span class="card-series">{e(a.get("section") or a.get("series") or "محاضرة صوتية")}</span>
           <span class="card-title">{e(a["title"])}</span>
           {desc}
           <span class="card-meta">{f"<span>{e(meta)}</span>" if meta else ""}</span>
           {body}
         </span>
       </div>'''
-    return f'''<a class="card audio-card in" href="{e(href)}" target="_blank" rel="noopener">
+    return f'''<a class="card audio-card in" href="{e(href)}" target="_blank" rel="noopener" data-section="{e(a.get("section") or "")}">
         <span class="card-body">
-          <span class="card-series">{e(a.get("series") or "محاضرة صوتية")}</span>
+          <span class="card-series">{e(a.get("section") or a.get("series") or "محاضرة صوتية")}</span>
           <span class="card-title">{e(a["title"])}</span>
           {desc}
           <span class="card-meta">{f"<span>{e(meta)}</span>" if meta else ""}</span>
           <span class="card-tag">اسمعها على التليجرام</span>
         </span>
       </a>'''
+
+
+SECTIONS = ["العقيدة","البدع والطوائف","الكتاب المقدس","الطقس والأسرار","اللاهوت الروحي","القديسون والعذراء","اللاهوت المقارن"]
+
+def section_chips(items, label="تصفية حسب القسم"):
+    counts = {}
+    for it in items:
+        s = it.get("section")
+        if s: counts[s] = counts.get(s, 0) + 1
+    chips = ['<button class="chip" type="button" data-sec="all" aria-pressed="true">الكل <b>%s</b></button>' % ar(len(items))]
+    for s in SECTIONS:
+        if counts.get(s):
+            chips.append('<button class="chip" type="button" data-sec="%s" aria-pressed="false">%s <b>%s</b></button>' % (e(s), e(s), ar(counts[s])))
+    return '<div class="chips sec-chips" role="group" aria-label="%s">%s</div>' % (label, ''.join(chips))
 
 # ---------------------------------------------------------------- page shell
 PAGES = [
@@ -207,7 +222,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=36">
+<link rel="stylesheet" href="style.css?v=37">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
@@ -285,7 +300,7 @@ def footer():
   </div>
 </div>
 
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
 '''
@@ -453,8 +468,9 @@ def build_audio():
   <section class="panel" id="tab-audio">
     <div class="wrap section-block">
       {crumbs("الصوتيات")}
-      {sec_head("الصوتيات", "المحاضرات الصوتية للمركز. أغلب التسجيلات وصلت من الأرشيف باسم «Audio» من غير عنوان، فكل كارت مكتوب عليه رقم منشوره على التليجرام لحد ما نوصل للأسماء الحقيقية.")}
-      <div class="grid">
+      {sec_head("الصوتيات", "المحاضرات الصوتية للمركز، من أرشيف قناة التليجرام.")}
+      <div class="filter-wrap">{section_chips(AUDS)}</div>
+      <div class="grid" id="audioGrid">
       {cards}
       </div>
     </div>
@@ -473,7 +489,8 @@ def build_publications():
     <div class="wrap section-block">
       {crumbs("الإصدارات")}
       {sec_head("الإصدارات", "إصدارات المركز من الكتب والملازم، PDF يتفتح ويتقرأ على الموبايل أو الكمبيوتر.")}
-      <div class="grid pub-grid">
+      <div class="filter-wrap">{section_chips(PUBS)}</div>
+      <div class="grid pub-grid" id="pubGrid">
       {cards}
       </div>
     </div>

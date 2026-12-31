@@ -399,3 +399,19 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft'){ if (imgMode && pdfPage < imgCount){ pdfPage++; showImg(); } else if (pdfDoc && pdfPage < pdfDoc.numPages){ pdfPage++; pdfRender(); } }
   if (e.key === 'ArrowRight'){ if (imgMode && pdfPage > 1){ pdfPage--; showImg(); } else if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); } }
 });
+
+/* ---------------- section filters (publications + audio) ---------------- */
+document.querySelectorAll('.sec-chips').forEach(bar => {
+  const grid = bar.parentElement.querySelector('.grid');
+  if (!grid) return;
+  bar.addEventListener('click', e => {
+    const b = e.target.closest('.chip');
+    if (!b) return;
+    [...bar.querySelectorAll('.chip')].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
+    const sec = b.dataset.sec;
+    grid.querySelectorAll('[data-section]').forEach(card => {
+      card.hidden = sec !== 'all' && card.dataset.section !== sec;
+    });
+    staggerCards(grid);
+  });
+});

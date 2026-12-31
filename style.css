@@ -375,6 +375,18 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .pp{width:36px;height:36px}
 }
 
+/* ---------------- section filter bar ---------------- */
+.filter-wrap{display:flex;justify-content:center;margin:0 0 26px}
+.sec-chips{justify-content:center}
+.sec-chips .chip{font-size:13px;padding:7px 13px}
+.sec-chips .chip b{font-weight:700;color:var(--gold);margin-inline-start:5px;font-size:12px}
+.sec-chips .chip[aria-pressed="true"] b{color:#f3ead8}
+@media (max-width:560px){
+  .filter-wrap{margin-bottom:20px}
+  .sec-chips{gap:6px}
+  .sec-chips .chip{font-size:12px;padding:6px 10px}
+}
+
 /* ---------------- responsive ---------------- */
 @media (max-width:900px){
   .head-inner{gap:16px}

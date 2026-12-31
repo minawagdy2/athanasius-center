@@ -8,7 +8,8 @@
    "post": "https://t.me/minawagyd/3",
    "file": "files/pdf/pdf-001.pdf",
    "imgdir": "files/pubimg/001/",
-   "pages": 9
+   "pages": 9,
+   "section": "العقيدة"
   },
   {
    "title": "مصادر الايمان المسيحي",
@@ -18,7 +19,8 @@
    "post": "https://t.me/minawagyd/4",
    "file": "files/pdf/pdf-002.pdf",
    "imgdir": "files/pubimg/002/",
-   "pages": 10
+   "pages": 10,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "2- عقيدة الثالوث القدوس",
@@ -28,7 +30,8 @@
    "post": "https://t.me/minawagyd/5",
    "file": "files/pdf/pdf-003.pdf",
    "imgdir": "files/pubimg/003/",
-   "pages": 11
+   "pages": 11,
+   "section": "العقيدة"
   },
   {
    "title": "نشأة الطوائف-1",
@@ -38,7 +41,8 @@
    "post": "https://t.me/minawagyd/6",
    "file": "files/pdf/pdf-004.pdf",
    "imgdir": "files/pubimg/004/",
-   "pages": 7
+   "pages": 7,
+   "section": "البدع والطوائف"
   },
   {
    "title": "لاهوت-مقارن1",
@@ -48,7 +52,8 @@
    "post": "https://t.me/minawagyd/7",
    "file": "files/pdf/pdf-005.pdf",
    "imgdir": "files/pubimg/005/",
-   "pages": 2
+   "pages": 2,
+   "section": "اللاهوت المقارن"
   },
   {
    "title": "الثالوث (2)-1",
@@ -58,7 +63,8 @@
    "post": "https://t.me/minawagyd/8",
    "file": "files/pdf/pdf-006.pdf",
    "imgdir": "files/pubimg/006/",
-   "pages": 8
+   "pages": 8,
+   "section": "العقيدة"
   },
   {
    "title": "اللاهوت الروحي",
@@ -68,7 +74,8 @@
    "post": "https://t.me/minawagyd/9",
    "file": "files/pdf/pdf-007.pdf",
    "imgdir": "files/pubimg/007/",
-   "pages": 2
+   "pages": 2,
+   "section": "اللاهوت الروحي"
   },
   {
    "title": "الثالوث 3",
@@ -78,7 +85,8 @@
    "post": "https://t.me/minawagyd/10",
    "file": "files/pdf/pdf-008.pdf",
    "imgdir": "files/pubimg/008/",
-   "pages": 7
+   "pages": 7,
+   "section": "العقيدة"
   },
   {
    "title": "الثالوث المحاضرة الثالثة والاخيرة",
@@ -88,7 +96,8 @@
    "post": "https://t.me/minawagyd/11",
    "file": "files/pdf/pdf-009.pdf",
    "imgdir": "files/pubimg/009/",
-   "pages": 56
+   "pages": 56,
+   "section": "العقيدة"
   },
   {
    "title": "دخول الطوايف مصر البابا أثناسيوس",
@@ -98,7 +107,8 @@
    "post": "https://t.me/minawagyd/12",
    "file": "files/pdf/pdf-010.pdf",
    "imgdir": "files/pubimg/010/",
-   "pages": 79
+   "pages": 79,
+   "section": "البدع والطوائف"
   },
   {
    "title": "دخول الطوائف مصر و الإختلافات",
@@ -108,7 +118,8 @@
    "post": "https://t.me/minawagyd/13",
    "file": "files/pdf/pdf-011.pdf",
    "imgdir": "files/pubimg/011/",
-   "pages": 4
+   "pages": 4,
+   "section": "البدع والطوائف"
   },
   {
    "title": "لاهوت روحي",
@@ -118,7 +129,8 @@
    "post": "https://t.me/minawagyd/14",
    "file": "files/pdf/pdf-012.pdf",
    "imgdir": "files/pubimg/012/",
-   "pages": 4
+   "pages": 4,
+   "section": "اللاهوت الروحي"
   },
   {
    "title": "الشفاعة والاكرام",
@@ -128,7 +140,8 @@
    "post": "https://t.me/minawagyd/15",
    "file": "files/pdf/pdf-013.pdf",
    "imgdir": "files/pubimg/013/",
-   "pages": 6
+   "pages": 6,
+   "section": "القديسون والعذراء"
   },
   {
    "title": "اكرام القديسين واجسادهم",
@@ -138,7 +151,8 @@
    "post": "https://t.me/minawagyd/16",
    "file": "files/pdf/pdf-014.pdf",
    "imgdir": "files/pubimg/014/",
-   "pages": 7
+   "pages": 7,
+   "section": "القديسون والعذراء"
   },
   {
    "title": "ليتورجية القداس الالهي 1",
@@ -148,7 +162,8 @@
    "post": "https://t.me/minawagyd/17",
    "file": "files/pdf/pdf-015.pdf",
    "imgdir": "files/pubimg/015/",
-   "pages": 3
+   "pages": 3,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "طبيعة المسيح ابونا بطرس",
@@ -158,7 +173,8 @@
    "post": "https://t.me/minawagyd/18",
    "file": "files/pdf/pdf-016.pdf",
    "imgdir": "files/pubimg/016/",
-   "pages": 2
+   "pages": 2,
+   "section": "العقيدة"
   },
   {
    "title": "المصطلحات الكنسية ابونا اندرو وجدي",
@@ -168,7 +184,8 @@
    "post": "https://t.me/minawagyd/19",
    "file": "files/pdf/pdf-017.pdf",
    "imgdir": "files/pubimg/017/",
-   "pages": 3
+   "pages": 3,
+   "section": null
   },
   {
    "title": "معنى الكنيسة",
@@ -178,7 +195,8 @@
    "post": "https://t.me/minawagyd/20",
    "file": "files/pdf/pdf-018.pdf",
    "imgdir": "files/pubimg/018/",
-   "pages": 3
+   "pages": 3,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "الاسرار 1",
@@ -188,7 +206,8 @@
    "post": "https://t.me/minawagyd/21",
    "file": "files/pdf/pdf-019.pdf",
    "imgdir": "files/pubimg/019/",
-   "pages": 7
+   "pages": 7,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "بدعة اللاطائفية",
@@ -198,7 +217,8 @@
    "post": "https://t.me/minawagyd/22",
    "file": "files/pdf/pdf-020.pdf",
    "imgdir": "files/pubimg/020/",
-   "pages": 2
+   "pages": 2,
+   "section": "البدع والطوائف"
   },
   {
    "title": "كنيسة الخلاص ٢٩-٠١-٢٠٢٥ ٢٣.٤٧",
@@ -208,7 +228,8 @@
    "post": "https://t.me/minawagyd/23",
    "file": "files/pdf/pdf-021.pdf",
    "imgdir": "files/pubimg/021/",
-   "pages": 5
+   "pages": 5,
+   "section": "العقيدة"
   },
   {
    "title": "الاسرار (2)",
@@ -218,7 +239,8 @@
    "post": "https://t.me/minawagyd/24",
    "file": "files/pdf/pdf-022.pdf",
    "imgdir": "files/pubimg/022/",
-   "pages": 7
+   "pages": 7,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "الاسرار (3)",
@@ -228,7 +250,8 @@
    "post": "https://t.me/minawagyd/25",
    "file": "files/pdf/pdf-023.pdf",
    "imgdir": "files/pubimg/023/",
-   "pages": 4
+   "pages": 4,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "لاهوت المسيح",
@@ -238,7 +261,8 @@
    "post": "https://t.me/minawagyd/26",
    "file": "files/pdf/pdf-024.pdf",
    "imgdir": "files/pubimg/024/",
-   "pages": 5
+   "pages": 5,
+   "section": "العقيدة"
   },
   {
    "title": "دوافع الخلاص",
@@ -248,7 +272,8 @@
    "post": "https://t.me/minawagyd/27",
    "file": "files/pdf/pdf-025.pdf",
    "imgdir": "files/pubimg/025/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "لاهوت المسيح 2",
@@ -258,7 +283,8 @@
    "post": "https://t.me/minawagyd/28",
    "file": "files/pdf/pdf-026.pdf",
    "imgdir": "files/pubimg/026/",
-   "pages": 5
+   "pages": 5,
+   "section": "العقيدة"
   },
   {
    "title": "العقيدة في صلاة الصلح الغريغوري مركز البابا اثناسيوس 1",
@@ -268,7 +294,8 @@
    "post": "https://t.me/minawagyd/29",
    "file": "files/pdf/pdf-027.pdf",
    "imgdir": "files/pubimg/027/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "الصوم",
@@ -278,7 +305,8 @@
    "post": "https://t.me/minawagyd/30",
    "file": "files/pdf/pdf-028.pdf",
    "imgdir": "files/pubimg/028/",
-   "pages": 4
+   "pages": 4,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "لاهوت المسيح (3)",
@@ -288,7 +316,8 @@
    "post": "https://t.me/minawagyd/31",
    "file": "files/pdf/pdf-029.pdf",
    "imgdir": "files/pubimg/029/",
-   "pages": 4
+   "pages": 4,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح",
@@ -298,7 +327,8 @@
    "post": "https://t.me/minawagyd/32",
    "file": "files/pdf/pdf-030.pdf",
    "imgdir": "files/pubimg/030/",
-   "pages": 2
+   "pages": 2,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح (2)",
@@ -308,7 +338,8 @@
    "post": "https://t.me/minawagyd/33",
    "file": "files/pdf/pdf-031.pdf",
    "imgdir": "files/pubimg/031/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "استحالة تحريف الكتاب المقدس-1",
@@ -318,7 +349,8 @@
    "post": "https://t.me/minawagyd/34",
    "file": "files/pdf/pdf-032.pdf",
    "imgdir": "files/pubimg/032/",
-   "pages": 5
+   "pages": 5,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "استحالة تحريف الكتاب المقدس ب",
@@ -328,7 +360,8 @@
    "post": "https://t.me/minawagyd/35",
    "file": "files/pdf/pdf-033.pdf",
    "imgdir": "files/pubimg/033/",
-   "pages": 44
+   "pages": 44,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "الخلافات مع الكاثوليك 1",
@@ -338,7 +371,8 @@
    "post": "https://t.me/minawagyd/36",
    "file": "files/pdf/pdf-034.pdf",
    "imgdir": "files/pubimg/034/",
-   "pages": 5
+   "pages": 5,
+   "section": "البدع والطوائف"
   },
   {
    "title": "تاملات التجسد 1",
@@ -348,7 +382,8 @@
    "post": "https://t.me/minawagyd/37",
    "file": "files/pdf/pdf-035.pdf",
    "imgdir": "files/pubimg/035/",
-   "pages": 4
+   "pages": 4,
+   "section": "العقيدة"
   },
   {
    "title": "تاريخ البدائي للبشر",
@@ -358,7 +393,8 @@
    "post": "https://t.me/minawagyd/38",
    "file": "files/pdf/pdf-036.pdf",
    "imgdir": "files/pubimg/036/",
-   "pages": 3
+   "pages": 3,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "الوقار في العبادة",
@@ -368,7 +404,8 @@
    "post": "https://t.me/minawagyd/39",
    "file": "files/pdf/pdf-037.pdf",
    "imgdir": "files/pubimg/037/",
-   "pages": 6
+   "pages": 6,
+   "section": "البدع والطوائف"
   },
   {
    "title": "الاختطاف والملك الالفي",
@@ -378,7 +415,8 @@
    "post": "https://t.me/minawagyd/40",
    "file": "files/pdf/pdf-038.pdf",
    "imgdir": "files/pubimg/038/",
-   "pages": 5
+   "pages": 5,
+   "section": "البدع والطوائف"
   },
   {
    "title": "من اور الى حاران",
@@ -388,7 +426,8 @@
    "post": "https://t.me/minawagyd/41",
    "file": "files/pdf/pdf-039.pdf",
    "imgdir": "files/pubimg/039/",
-   "pages": 4
+   "pages": 4,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "تاملات في الميلاد 2",
@@ -398,7 +437,8 @@
    "post": "https://t.me/minawagyd/42",
    "file": "files/pdf/pdf-040.pdf",
    "imgdir": "files/pubimg/040/",
-   "pages": 5
+   "pages": 5,
+   "section": "العقيدة"
   },
   {
    "title": "الخلاص في المفهوم الارثوذكسي",
@@ -408,7 +448,8 @@
    "post": "https://t.me/minawagyd/43",
    "file": "files/pdf/pdf-041.pdf",
    "imgdir": "files/pubimg/041/",
-   "pages": 5
+   "pages": 5,
+   "section": "العقيدة"
   },
   {
    "title": "وجود الله والخليقة والسقوط",
@@ -418,7 +459,8 @@
    "post": "https://t.me/minawagyd/44",
    "file": "files/pdf/pdf-042.pdf",
    "imgdir": "files/pubimg/042/",
-   "pages": 4
+   "pages": 4,
+   "section": "العقيدة"
   },
   {
    "title": "من شكيم الى مصر",
@@ -428,7 +470,8 @@
    "post": "https://t.me/minawagyd/45",
    "file": "files/pdf/pdf-043.pdf",
    "imgdir": "files/pubimg/043/",
-   "pages": 3
+   "pages": 3,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "مقدمة عامة في البدع والهرطقات",
@@ -438,7 +481,8 @@
    "post": "https://t.me/minawagyd/46",
    "file": "files/pdf/pdf-044.pdf",
    "imgdir": "files/pubimg/044/",
-   "pages": 4
+   "pages": 4,
+   "section": "البدع والطوائف"
   },
   {
    "title": "بدع حديثة مقدمة",
@@ -448,7 +492,8 @@
    "post": "https://t.me/minawagyd/47",
    "file": "files/pdf/pdf-045.pdf",
    "imgdir": "files/pubimg/045/",
-   "pages": 70
+   "pages": 70,
+   "section": "البدع والطوائف"
   },
   {
    "title": "الصلاة بالاجبية",
@@ -458,7 +503,8 @@
    "post": "https://t.me/minawagyd/48",
    "file": "files/pdf/pdf-046.pdf",
    "imgdir": "files/pubimg/046/",
-   "pages": 6
+   "pages": 6,
+   "section": "الطقس والأسرار"
   },
   {
    "title": "غير المؤمنين",
@@ -468,7 +514,8 @@
    "post": "https://t.me/minawagyd/49",
    "file": "files/pdf/pdf-047.pdf",
    "imgdir": "files/pubimg/047/",
-   "pages": 5
+   "pages": 5,
+   "section": "البدع والطوائف"
   },
   {
    "title": "تأملات في الميلاد 3",
@@ -478,7 +525,8 @@
    "post": "https://t.me/minawagyd/50",
    "file": "files/pdf/pdf-048.pdf",
    "imgdir": "files/pubimg/048/",
-   "pages": 4
+   "pages": 4,
+   "section": "العقيدة"
   },
   {
    "title": "اعتزال لوط عن ابراهيم",
@@ -488,7 +536,8 @@
    "post": "https://t.me/minawagyd/51",
    "file": "files/pdf/pdf-049.pdf",
    "imgdir": "files/pubimg/049/",
-   "pages": 4
+   "pages": 4,
+   "section": "الكتاب المقدس"
   },
   {
    "title": "العقوبة والعدل الالهي",
@@ -498,7 +547,8 @@
    "post": "https://t.me/minawagyd/52",
    "file": "files/pdf/pdf-050.pdf",
    "imgdir": "files/pubimg/050/",
-   "pages": 8
+   "pages": 8,
+   "section": "العقيدة"
   },
   {
    "title": "بدعة ماركيون ابوليناريوس مقدونيوس بيلاجيوس 1 1",
@@ -508,7 +558,8 @@
    "post": "https://t.me/minawagyd/53",
    "file": "files/pdf/pdf-051.pdf",
    "imgdir": "files/pubimg/051/",
-   "pages": 3
+   "pages": 3,
+   "section": "البدع والطوائف"
   },
   {
    "title": "وراثة الخطية",
@@ -518,7 +569,8 @@
    "post": "https://t.me/minawagyd/54",
    "file": "files/pdf/pdf-052.pdf",
    "imgdir": "files/pubimg/052/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "الامتحان الصعب",
@@ -528,7 +580,8 @@
    "post": "https://t.me/minawagyd/55",
    "file": "files/pdf/pdf-053.pdf",
    "imgdir": "files/pubimg/053/",
-   "pages": 3
+   "pages": 3,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح",
@@ -538,7 +591,8 @@
    "post": "https://t.me/minawagyd/56",
    "file": "files/pdf/pdf-054.pdf",
    "imgdir": "files/pubimg/054/",
-   "pages": 2
+   "pages": 2,
+   "section": "العقيدة"
   },
   {
    "title": "التجسد والطبيعة الناسوتية للمسيح",
@@ -548,7 +602,8 @@
    "post": "https://t.me/minawagyd/58",
    "file": "files/pdf/pdf-055.pdf",
    "imgdir": "files/pubimg/055/",
-   "pages": 3
+   "pages": 3,
+   "section": "العقيدة"
   },
   {
    "title": "المسيحية والجسد",
@@ -558,7 +613,8 @@
    "post": "https://t.me/minawagyd/60",
    "file": "files/pdf/pdf-056.pdf",
    "imgdir": "files/pubimg/056/",
-   "pages": 3
+   "pages": 3,
+   "section": "اللاهوت الروحي"
   },
   {
    "title": "البدلية العقابية",
@@ -568,7 +624,8 @@
    "post": "https://t.me/minawagyd/61",
    "file": "files/pdf/pdf-057.pdf",
    "imgdir": "files/pubimg/057/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح (2)",
@@ -578,7 +635,8 @@
    "post": "https://t.me/minawagyd/62",
    "file": "files/pdf/pdf-058.pdf",
    "imgdir": "files/pubimg/058/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح (3)",
@@ -588,7 +646,8 @@
    "post": "https://t.me/minawagyd/63",
    "file": "files/pdf/pdf-059.pdf",
    "imgdir": "files/pubimg/059/",
-   "pages": 6
+   "pages": 6,
+   "section": "العقيدة"
   },
   {
    "title": "شبهات حول لاهوت المسيح (4)",
@@ -598,7 +657,8 @@
    "post": "https://t.me/minawagyd/64",
    "file": "files/pdf/pdf-060.pdf",
    "imgdir": "files/pubimg/060/",
-   "pages": 4
+   "pages": 4,
+   "section": "العقيدة"
   },
   {
    "title": "نشيد الانشاد من المنظور الروحي",
@@ -608,7 +668,8 @@
    "post": "https://t.me/minawagyd/65",
    "file": "files/pdf/pdf-061.pdf",
    "imgdir": "files/pubimg/061/",
-   "pages": 3
+   "pages": 3,
+   "section": "الكتاب المقدس"
   }
  ]
 }
