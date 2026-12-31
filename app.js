@@ -17,6 +17,23 @@ if (location.hash) {
   if (HASH[k]) location.replace(HASH[k]);
 }
 
+
+/* ---------------- لمعة الكروت عند أول ظهور (موبايل) ---------------- */
+function shineCards(){
+  const cards = document.querySelectorAll('.card.has-bg:not(.seen)');
+  if (!cards.length) return;
+  if (!('IntersectionObserver' in window) || reduce){
+    cards.forEach(c => c.classList.add('seen'));
+    return;
+  }
+  const so = new IntersectionObserver(es => {
+    es.forEach(en => {
+      if (en.isIntersecting){ en.target.classList.add('seen'); so.unobserve(en.target); }
+    });
+  }, { threshold: 0.45 });
+  cards.forEach(c => so.observe(c));
+}
+
 /* ---------------- reveal on scroll ---------------- */
 let io;
 function observeReveals(){
@@ -35,6 +52,7 @@ function observeReveals(){
   document.querySelectorAll('.reveal:not(.shown)').forEach(el => io.observe(el));
 }
 function staggerCards(root){
+  shineCards();
   (root || document).querySelectorAll('.card:not(.in)').forEach((c, i) => {
     c.style.setProperty('--i', Math.min(i, 8));
     c.classList.add('in');

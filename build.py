@@ -70,6 +70,26 @@ TOTAL_SECS = sum(l["secs"] for l in LECTURES)
 
 e = html.escape
 
+
+# ---------------------------------------------------------------- card imagery
+import hashlib
+CARD_IMGS = {
+ "العقيدة": ["doc-3.jpg","doc-4.jpg","doc-5.jpg"],
+ "البدع والطوائف": ["heresy-6.jpg","heresy-19.jpg","heresy-20.jpg"],
+ "الكتاب المقدس": ["bible-0.jpg","bible-1.jpg","bible-2.jpg"],
+ "الطقس والأسرار": ["liturgy-7.jpg","liturgy-8.jpg","liturgy-17.jpg"],
+ "اللاهوت الروحي": ["spirit-9.jpg","spirit-16.jpg"],
+ "القديسون والعذراء": ["saints-10.jpg","saints-11.jpg","saints-12.jpg","saints-13.jpg","saints-15.jpg"],
+ "اللاهوت المقارن": ["comp-18.jpg","comp-21.jpg"],
+}
+_ROT = {}
+def card_bg(sec, key):
+    imgs = CARD_IMGS.get(sec or "") or CARD_IMGS["اللاهوت الروحي"]
+    if not imgs: return "", ""
+    i = _ROT.get(sec, 0); _ROT[sec] = i + 1
+    f = imgs[i % len(imgs)]
+    return " has-bg", f'<span class="card-bg" aria-hidden="true"><img src="assets/cards/v2/{f}" alt="" loading="lazy" decoding="async" width="1200" height="800"></span>'
+
 # ---------------------------------------------------------------- cards
 def lecture_card(l):
     s = SERIES[l["series"]]
@@ -100,7 +120,9 @@ def pub_card(p):
         tag = '<span class="card-tag">على التليجرام</span>'
         extra = ""
     sec = p.get("section")
-    return f'''<a class="card pub in" href="{e(href)}"{extra} data-section="{e(sec or "")}" target="_blank" rel="noopener">
+    bgcls, bgimg = card_bg(sec, p["title"])
+    return f'''<a class="card pub in{bgcls}" href="{e(href)}"{extra} data-section="{e(sec or "")}" target="_blank" rel="noopener">
+        {bgimg}
         <span class="card-body">
           <span class="card-series">{e(sec or p.get("category") or "إصدار")}</span>
           <span class="card-title">{e(p["title"])}</span>
@@ -117,11 +139,13 @@ def audio_card(a):
     if a.get("file"):
         body = f'''<span class="pl">
           <button class="pp" type="button" aria-label="تشغيل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          <span class="track"><input type="range" min="0" max="0" value="0" step="0.1" aria-label="موضع التشغيل"></span>
+          <span class="track"><input type="range" min="0" max="1" value="0" step="0.1" aria-label="موضع التشغيل"></span>
           <span class="ptime"><span class="cur">٠:٠٠</span><span class="sep">/</span><span class="tot">٠:٠٠</span></span>
           <button class="prate" type="button" dir="ltr" aria-label="سرعة التشغيل">1×</button>
         </span>'''
-        return f'''<div class="card audio-card in" data-src="{e(a["file"])}" data-title="{e(a["title"])}" data-section="{e(a.get("section") or "")}">
+        bgcls, bgimg = card_bg(a.get("section"), a["title"])
+        return f'''<div class="card audio-card in{bgcls}" data-src="{e(a["file"])}" data-title="{e(a["title"])}" data-section="{e(a.get("section") or "")}">
+        {bgimg}
         <span class="card-body">
           <span class="card-series">{e(a.get("section") or a.get("series") or "محاضرة صوتية")}</span>
           <span class="card-title">{e(a["title"])}</span>
@@ -130,7 +154,9 @@ def audio_card(a):
           {body}
         </span>
       </div>'''
-    return f'''<a class="card audio-card in" href="{e(href)}" target="_blank" rel="noopener" data-section="{e(a.get("section") or "")}">
+    bgcls, bgimg = card_bg(a.get("section"), a["title"])
+    return f'''<a class="card audio-card in{bgcls}" href="{e(href)}" target="_blank" rel="noopener" data-section="{e(a.get("section") or "")}">
+        {bgimg}
         <span class="card-body">
           <span class="card-series">{e(a.get("section") or a.get("series") or "محاضرة صوتية")}</span>
           <span class="card-title">{e(a["title"])}</span>
@@ -222,7 +248,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=37">
+<link rel="stylesheet" href="style.css?v=38">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
@@ -300,7 +326,7 @@ def footer():
   </div>
 </div>
 
-<script src="app.js?v=33"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
 '''
