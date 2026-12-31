@@ -1,0 +1,70 @@
+# لوحة تحكم الموقع — Pages CMS
+media:
+  input: assets/cards/v2
+  output: /assets/cards/v2
+  categories: [image]
+
+content:
+  - name: publications
+    label: الإصدارات (PDF)
+    type: file
+    path: publications.json
+    fields:
+      - name: items
+        label: الإصدارات
+        type: object
+        list: true
+        fields:
+          - {name: title, label: العنوان, type: string, required: true}
+          - name: section
+            label: القسم
+            type: select
+            options: {list: [العقيدة, البدع والطوائف, الكتاب المقدس, الطقس والأسرار, اللاهوت الروحي, القديسون والعذراء, اللاهوت المقارن]}
+          - {name: date, label: التاريخ, type: date}
+          - {name: size, label: الحجم, type: string}
+          - {name: file, label: ملف PDF, type: string}
+          - {name: imgdir, label: مجلد صور الصفحات, type: string}
+          - {name: pages, label: عدد الصفحات, type: string}
+          - {name: post, label: رابط تليجرام, type: string}
+          - {name: image, label: صورة البطاقة, type: image, comment: "اتركها فاضية وتاخد الصورة الافتراضية للقسم"}
+      - {name: section_images, label: الصورة الافتراضية لكل قسم, type: object, fields: []}
+
+  - name: audio
+    label: الصوتيات
+    type: file
+    path: audio.json
+    fields:
+      - name: items
+        label: المحاضرات الصوتية
+        type: object
+        list: true
+        fields:
+          - {name: title, label: العنوان, type: string, required: true}
+          - name: section
+            label: القسم
+            type: select
+            options: {list: [العقيدة, البدع والطوائف, الكتاب المقدس, الطقس والأسرار, اللاهوت الروحي, القديسون والعذراء, اللاهوت المقارن]}
+          - {name: date, label: التاريخ, type: date}
+          - {name: file, label: الملف الصوتي, type: string}
+          - {name: secs, label: المدة بالثواني, type: string}
+          - {name: series, label: السلسلة, type: string}
+          - {name: srcName, label: الاسم الأصلي, type: string}
+          - {name: image, label: صورة البطاقة, type: image, comment: "اتركها فاضية وتاخد الصورة الافتراضية للقسم"}
+
+  - name: card-defaults
+    label: الصورة الافتراضية لكل قسم
+    type: file
+    path: card-defaults.json
+    fields:
+      - name: defaults
+        label: الأقسام
+        type: object
+        list: true
+        fields:
+          - {name: section, label: القسم, type: string}
+          - {name: image, label: الصورة, type: image}
+
+  - name: card-images
+    label: مكتبة صور البطاقات
+    type: media
+    path: assets/cards/v2
