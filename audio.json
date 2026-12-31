@@ -2,123 +2,99 @@
  "items": [
   {
    "title": "اهمية العقيدة",
-   "file": null,
+   "file": "files/audio/audio-001.mp3",
    "secs": 1793,
    "date": "2024-11-13",
    "series": "محاضرة صوتية",
-   "srcName": "اهمية العقيدة.mp3",
-   "_pendingFile": "files/audio/audio-001.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "اهمية العقيدة.mp3"
   },
   {
    "title": "محاضرة مصادر التعليم المسيحي",
-   "file": null,
+   "file": "files/audio/audio-002.mp3",
    "secs": 2147,
    "date": "2024-11-13",
    "series": "محاضرة صوتية",
-   "srcName": "محاضرة مصادر التعليم المسيحي.mp3",
-   "_pendingFile": "files/audio/audio-002.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "محاضرة مصادر التعليم المسيحي.mp3"
   },
   {
    "title": "محاضرة الثالوث الاولى",
-   "file": null,
+   "file": "files/audio/audio-003.mp3",
    "secs": 2374,
    "date": "2024-11-13",
    "series": "محاضرة صوتية",
-   "srcName": "محاضرة الثالوث الاولى.mp3",
-   "_pendingFile": "files/audio/audio-003.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "محاضرة الثالوث الاولى.mp3"
   },
   {
    "title": "نشأة الطوائف",
-   "file": null,
+   "file": "files/audio/audio-004.mp3",
    "secs": 1843,
    "date": "2024-11-15",
    "series": "محاضرة صوتية",
-   "srcName": "نشأة الطوائف.mp3",
-   "_pendingFile": "files/audio/audio-004.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "نشأة الطوائف.mp3"
   },
   {
    "title": "مقدمة في اللاهوت المقارن 1",
-   "file": null,
+   "file": "files/audio/audio-005.mp3",
    "secs": 2074,
    "date": "2024-11-15",
    "series": "محاضرة صوتية",
-   "srcName": "مقدمة في اللاهوت المقارن_1.mp3",
-   "_pendingFile": "files/audio/audio-005.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "مقدمة في اللاهوت المقارن_1.mp3"
   },
   {
    "title": "الثالوث (2)",
-   "file": null,
+   "file": "files/audio/audio-006.mp3",
    "secs": 2291,
    "date": "2024-11-20",
    "series": "محاضرة صوتية",
-   "srcName": "الثالوث (2).mp3",
-   "_pendingFile": "files/audio/audio-006.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الثالوث (2).mp3"
   },
   {
    "title": "لاهوت روحي..(1)",
-   "file": null,
+   "file": "files/audio/audio-007.mp3",
    "secs": 1902,
    "date": "2024-11-20",
    "series": "محاضرة صوتية",
-   "srcName": "لاهوت روحي..(1).mp3",
-   "_pendingFile": "files/audio/audio-007.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "لاهوت روحي..(1).mp3"
   },
   {
    "title": "استاز مينا مختار",
-   "file": null,
+   "file": "files/audio/audio-008.mp3",
    "secs": 2747,
    "date": "2024-11-27",
    "series": "محاضرة صوتية",
-   "srcName": "استاز مينا مختار .m4a",
-   "_pendingFile": "files/audio/audio-008.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "استاز مينا مختار .m4a"
   },
   {
    "title": "ميصا",
-   "file": null,
+   "file": "files/audio/audio-009.mp3",
    "secs": 3236,
    "date": "2024-11-27",
    "series": "محاضرة صوتية",
-   "srcName": "ميصا .m4a",
-   "_pendingFile": "files/audio/audio-009.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "ميصا .m4a"
   },
   {
    "title": "لاهوت روحي (٢)",
-   "file": null,
+   "file": "files/audio/audio-010.mp3",
    "secs": 2121,
    "date": "2024-12-04",
    "series": "محاضرة صوتية",
-   "srcName": "لاهوت روحي (٢).mp3",
-   "_pendingFile": "files/audio/audio-010.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "لاهوت روحي (٢).mp3"
   },
   {
    "title": "الاكرام والشفاعة",
-   "file": null,
+   "file": "files/audio/audio-011.mp3",
    "secs": 3334,
    "date": "2024-12-04",
    "series": "محاضرة صوتية",
-   "srcName": "الاكرام والشفاعة.mp3",
-   "_pendingFile": "files/audio/audio-011.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الاكرام والشفاعة.mp3"
   },
   {
    "title": "القاب العذراء واكرام اجساد القديسين",
-   "file": null,
+   "file": "files/audio/audio-012.mp3",
    "secs": 1938,
    "date": "2024-12-13",
    "series": "محاضرة صوتية",
-   "srcName": "القاب_العذراء_واكرام_اجساد_القديسين.mp3",
-   "_pendingFile": "files/audio/audio-012.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "القاب_العذراء_واكرام_اجساد_القديسين.mp3"
   },
   {
    "title": "ليتورجيا (القداس الالهي)",
@@ -131,403 +107,323 @@
   },
   {
    "title": "طبيعة المسيح (١) ابونا بطرس يوسف 1",
-   "file": null,
+   "file": "files/audio/audio-014.mp3",
    "secs": 2692,
    "date": "2025-01-22",
    "series": "محاضرة صوتية",
-   "srcName": "طبيعة المسيح (١) ابونا بطرس يوسف_1.mp3",
-   "_pendingFile": "files/audio/audio-014.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "طبيعة المسيح (١) ابونا بطرس يوسف_1.mp3"
   },
   {
    "title": "المصطلحات الكنسية",
-   "file": null,
+   "file": "files/audio/audio-015.mp3",
    "secs": 2758,
    "date": "2025-01-22",
    "series": "محاضرة صوتية",
-   "srcName": "المصطلحات الكنسية.mp3",
-   "_pendingFile": "files/audio/audio-015.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "المصطلحات الكنسية.mp3"
   },
   {
    "title": "اسرار الكنيسة (١)",
-   "file": null,
+   "file": "files/audio/audio-016.mp3",
    "secs": 2689,
    "date": "2025-01-31",
    "series": "محاضرة صوتية",
-   "srcName": "اسرار الكنيسة (١).mp3",
-   "_pendingFile": "files/audio/audio-016.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "اسرار الكنيسة (١).mp3"
   },
   {
    "title": "بدعة اللاطائفية",
-   "file": null,
+   "file": "files/audio/audio-017.mp3",
    "secs": 2481,
    "date": "2025-01-31",
    "series": "محاضرة صوتية",
-   "srcName": "بدعة اللاطائفية.mp3",
-   "_pendingFile": "files/audio/audio-017.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "بدعة اللاطائفية.mp3"
   },
   {
    "title": "اللاهوت الروحي مفهوم الخلاص",
-   "file": null,
+   "file": "files/audio/audio-018.mp3",
    "secs": 1808,
    "date": "2025-02-08",
    "series": "محاضرة صوتية",
-   "srcName": "اللاهوت الروحي مفهوم الخلاص.mp3",
-   "_pendingFile": "files/audio/audio-018.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "اللاهوت الروحي مفهوم الخلاص.mp3"
   },
   {
    "title": "اسرار الكنيسة (٢)",
-   "file": null,
+   "file": "files/audio/audio-019.mp3",
    "secs": 2719,
    "date": "2025-02-08",
    "series": "محاضرة صوتية",
-   "srcName": "اسرار الكنيسة (٢).mp3",
-   "_pendingFile": "files/audio/audio-019.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "اسرار الكنيسة (٢).mp3"
   },
   {
    "title": "اسرار الكنيسة(٣)",
-   "file": null,
+   "file": "files/audio/audio-020.mp3",
    "secs": 2335,
    "date": "2025-02-20",
    "series": "محاضرة صوتية",
-   "srcName": "اسرار الكنيسة(٣).mp3",
-   "_pendingFile": "files/audio/audio-020.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "اسرار الكنيسة(٣).mp3"
   },
   {
    "title": "لاهوت المسيح(١)",
-   "file": null,
+   "file": "files/audio/audio-021.mp3",
    "secs": 1471,
    "date": "2025-02-20",
    "series": "محاضرة صوتية",
-   "srcName": "لاهوت المسيح(١).mp3",
-   "_pendingFile": "files/audio/audio-021.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "لاهوت المسيح(١).mp3"
   },
   {
    "title": "مفهوم الخلاص ودوافعه",
-   "file": null,
+   "file": "files/audio/audio-022.mp3",
    "secs": 2516,
    "date": "2025-02-26",
    "series": "محاضرة صوتية",
-   "srcName": "مفهوم الخلاص ودوافعه.mp3",
-   "_pendingFile": "files/audio/audio-022.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "مفهوم الخلاص ودوافعه.mp3"
   },
   {
    "title": "لاهوت المسيح (٢)",
-   "file": null,
+   "file": "files/audio/audio-023.mp3",
    "secs": 1415,
    "date": "2025-02-26",
    "series": "محاضرة صوتية",
-   "srcName": "لاهوت المسيح (٢).mp3",
-   "_pendingFile": "files/audio/audio-023.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "لاهوت المسيح (٢).mp3"
   },
   {
    "title": "العقيدة في صلاة الصلح الغيروغوري",
-   "file": null,
+   "file": "files/audio/audio-024.mp3",
    "secs": 1974,
    "date": "2025-03-05",
    "series": "محاضرة صوتية",
-   "srcName": "العقيدة_في_صلاة_الصلح_الغيروغوري.mp3",
-   "_pendingFile": "files/audio/audio-024.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "العقيدة_في_صلاة_الصلح_الغيروغوري.mp3"
   },
   {
    "title": "الصوم  لاهوت مقارن",
-   "file": null,
+   "file": "files/audio/audio-025.mp3",
    "secs": 1391,
    "date": "2025-03-05",
    "series": "محاضرة صوتية",
-   "srcName": "الصوم _ لاهوت مقارن.mp3",
-   "_pendingFile": "files/audio/audio-025.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الصوم _ لاهوت مقارن.mp3"
   },
   {
    "title": "لاهوت المسيح (٣)",
-   "file": null,
+   "file": "files/audio/audio-026.mp3",
    "secs": 2493,
    "date": "2025-03-15",
    "series": "محاضرة صوتية",
-   "srcName": "لاهوت المسيح (٣).mp3",
-   "_pendingFile": "files/audio/audio-026.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "لاهوت المسيح (٣).mp3"
   },
   {
    "title": "شبهات حول لاهوت المسيح(١) 1",
-   "file": null,
+   "file": "files/audio/audio-027.mp3",
    "secs": 2304,
    "date": "2025-03-15",
    "series": "محاضرة صوتية",
-   "srcName": "شبهات حول لاهوت المسيح(١)_1.mp3",
-   "_pendingFile": "files/audio/audio-027.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "شبهات حول لاهوت المسيح(١)_1.mp3"
   },
   {
    "title": "شبهات حول لاهوت المسيح (٢)",
-   "file": null,
+   "file": "files/audio/audio-028.mp3",
    "secs": 2395,
    "date": "2025-04-06",
    "series": "محاضرة صوتية",
-   "srcName": "شبهات حول لاهوت المسيح_(٢).mp3",
-   "_pendingFile": "files/audio/audio-028.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "شبهات حول لاهوت المسيح_(٢).mp3"
   },
   {
    "title": "استحالة تحريف الكتاب المقدس",
-   "file": null,
+   "file": "files/audio/audio-029.mp3",
    "secs": 2268,
    "date": "2025-04-06",
    "series": "محاضرة صوتية",
-   "srcName": "استحالة تحريف الكتاب المقدس.mp3",
-   "_pendingFile": "files/audio/audio-029.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "استحالة تحريف الكتاب المقدس.mp3"
   },
   {
    "title": "المطهر",
-   "file": null,
+   "file": "files/audio/audio-030.mp3",
    "secs": 1960,
    "date": "2025-10-19",
    "series": "محاضرة صوتية",
-   "srcName": "المطهر.mp3",
-   "_pendingFile": "files/audio/audio-030.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "المطهر.mp3"
   },
   {
    "title": "تأملات في الميلاد",
-   "file": null,
+   "file": "files/audio/audio-031.mp3",
    "secs": 1564,
    "date": "2025-10-19",
    "series": "محاضرة صوتية",
-   "srcName": "تأملات في الميلاد.mp3",
-   "_pendingFile": "files/audio/audio-031.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "تأملات في الميلاد.mp3"
   },
   {
    "title": "التاريخ البدائي للبشر",
-   "file": null,
+   "file": "files/audio/audio-032.mp3",
    "secs": 2804,
    "date": "2025-10-22",
    "series": "محاضرة صوتية",
-   "srcName": "التاريخ البدائي للبشر.mp3",
-   "_pendingFile": "files/audio/audio-032.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "التاريخ البدائي للبشر.mp3"
   },
   {
    "title": "الوقار في العبادة",
-   "file": null,
+   "file": "files/audio/audio-033.mp3",
    "secs": 3049,
    "date": "2025-10-22",
    "series": "محاضرة صوتية",
-   "srcName": "الوقار في العبادة.mp3",
-   "_pendingFile": "files/audio/audio-033.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الوقار في العبادة.mp3"
   },
   {
    "title": "بدعتي الإختطاف و الملك الألفي صح",
-   "file": null,
+   "file": "files/audio/audio-034.mp3",
    "secs": 1983,
    "date": "2025-11-02",
    "series": "محاضرة صوتية",
-   "srcName": "بدعتي الإختطاف و الملك الألفي صح.mp3",
-   "_pendingFile": "files/audio/audio-034.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "بدعتي الإختطاف و الملك الألفي صح.mp3"
   },
   {
    "title": "جغرافيا الكتاب المقدس ٢",
-   "file": null,
+   "file": "files/audio/audio-035.mp3",
    "secs": 2765,
    "date": "2025-11-02",
    "series": "محاضرة صوتية",
-   "srcName": "جغرافيا الكتاب المقدس ٢.mp3",
-   "_pendingFile": "files/audio/audio-035.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "جغرافيا الكتاب المقدس ٢.mp3"
   },
   {
    "title": "تأملات في الميلاد ٢ ( صفات الله)",
-   "file": null,
+   "file": "files/audio/audio-036.mp3",
    "secs": 2250,
    "date": "2025-11-02",
    "series": "محاضرة صوتية",
-   "srcName": "تأملات في الميلاد ٢ ( صفات الله).mp3",
-   "_pendingFile": "files/audio/audio-036.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "تأملات في الميلاد ٢ ( صفات الله).mp3"
   },
   {
    "title": "الخلاص في المفهوم الأرثوذكسي",
-   "file": null,
+   "file": "files/audio/audio-037.mp3",
    "secs": 1735,
    "date": "2025-11-02",
    "series": "محاضرة صوتية",
-   "srcName": "الخلاص في المفهوم الأرثوذكسي .mp3",
-   "_pendingFile": "files/audio/audio-037.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الخلاص في المفهوم الأرثوذكسي .mp3"
   },
   {
    "title": "وجود الله و الخليقة و السقوط",
-   "file": null,
+   "file": "files/audio/audio-038.mp3",
    "secs": 1595,
    "date": "2025-11-20",
    "series": "محاضرة صوتية",
-   "srcName": "وجود الله و الخليقة و السقوط.mp3",
-   "_pendingFile": "files/audio/audio-038.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "وجود الله و الخليقة و السقوط.mp3"
   },
   {
    "title": "جغرافيا الكتاب المقدس ٣",
-   "file": null,
+   "file": "files/audio/audio-039.mp3",
    "secs": 2172,
    "date": "2025-11-20",
    "series": "محاضرة صوتية",
-   "srcName": "جغرافيا الكتاب المقدس ٣.mp3",
-   "_pendingFile": "files/audio/audio-039.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "جغرافيا الكتاب المقدس ٣.mp3"
   },
   {
    "title": "Voice 003",
-   "file": null,
+   "file": "files/audio/audio-040.mp3",
    "secs": 1589,
    "date": "2025-11-30",
    "series": "محاضرة صوتية",
-   "srcName": "Voice 003.m4a",
-   "_pendingFile": "files/audio/audio-040.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "Voice 003.m4a"
   },
   {
    "title": "VID 20251118 200010 ٢٠٢٥١١٢٢ ١٩٣٩٥١",
-   "file": null,
+   "file": "files/audio/audio-041.mp3",
    "secs": 3319,
    "date": "2025-11-30",
    "series": "محاضرة صوتية",
-   "srcName": "VID_20251118_200010_٢٠٢٥١١٢٢_١٩٣٩٥١.mp3",
-   "_pendingFile": "files/audio/audio-041.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "VID_20251118_200010_٢٠٢٥١١٢٢_١٩٣٩٥١.mp3"
   },
   {
    "title": "الصلاة بالأجبية أبونا أندرو وجدي",
-   "file": null,
+   "file": "files/audio/audio-042.mp3",
    "secs": 3015,
    "date": "2025-12-01",
    "series": "محاضرة صوتية",
-   "srcName": "الصلاة بالأجبية أبونا أندرو وجدي.mp3",
-   "_pendingFile": "files/audio/audio-042.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الصلاة بالأجبية أبونا أندرو وجدي.mp3"
   },
   {
    "title": "خلاص غير المؤمنين",
-   "file": null,
+   "file": "files/audio/audio-043.mp3",
    "secs": 2550,
    "date": "2025-12-01",
    "series": "محاضرة صوتية",
-   "srcName": "خلاص غير المؤمنين.mp3",
-   "_pendingFile": "files/audio/audio-043.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "خلاص غير المؤمنين.mp3"
   },
   {
    "title": "تأملات في الميلاد ٣",
-   "file": null,
+   "file": "files/audio/audio-044.mp3",
    "secs": 2085,
    "date": "2025-12-02",
    "series": "محاضرة صوتية",
-   "srcName": "تأملات في الميلاد ٣.mp3",
-   "_pendingFile": "files/audio/audio-044.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "تأملات في الميلاد ٣.mp3"
   },
   {
    "title": "چغرافيا الكتاب المقدس ٤",
-   "file": null,
+   "file": "files/audio/audio-045.mp3",
    "secs": 2317,
    "date": "2025-12-02",
    "series": "محاضرة صوتية",
-   "srcName": "چغرافيا الكتاب المقدس ٤.mp3",
-   "_pendingFile": "files/audio/audio-045.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "چغرافيا الكتاب المقدس ٤.mp3"
   },
   {
    "title": "المحاضرة الثانية بدع حديثة العقوبة الإلهية و العدل الإلهي",
-   "file": null,
+   "file": "files/audio/audio-046.mp3",
    "secs": 2356,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "المحاضرة_الثانية_بدع_حديثة_العقوبة_الإلهية_و_العدل_الإلهي.mp3",
-   "_pendingFile": "files/audio/audio-046.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "المحاضرة_الثانية_بدع_حديثة_العقوبة_الإلهية_و_العدل_الإلهي.mp3"
   },
   {
    "title": "محاضرة بدعة قديمة ٢",
-   "file": null,
+   "file": "files/audio/audio-047.mp3",
    "secs": 1449,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "محاضرة بدعة قديمة ٢.mp3",
-   "_pendingFile": "files/audio/audio-047.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "محاضرة بدعة قديمة ٢.mp3"
   },
   {
    "title": "VID 20251223 194128 ٢٠٢٦٠١١٢ ١٧٥٥٢٣",
-   "file": null,
+   "file": "files/audio/audio-048.mp3",
    "secs": 1770,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "VID_20251223_194128_٢٠٢٦٠١١٢_١٧٥٥٢٣.mp3",
-   "_pendingFile": "files/audio/audio-048.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "VID_20251223_194128_٢٠٢٦٠١١٢_١٧٥٥٢٣.mp3"
   },
   {
    "title": "الامتحان الصعب",
-   "file": null,
+   "file": "files/audio/audio-049.mp3",
    "secs": 2121,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "الامتحان الصعب.mp3",
-   "_pendingFile": "files/audio/audio-049.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "الامتحان الصعب.mp3"
   },
   {
    "title": "شبهات حول لاهوت المسيح",
-   "file": null,
+   "file": "files/audio/audio-050.mp3",
    "secs": 1440,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "شبهات حول لاهوت المسيح .mp3",
-   "_pendingFile": "files/audio/audio-050.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "شبهات حول لاهوت المسيح .mp3"
   },
   {
    "title": "التجسد و الطبيعة الناسوتية للمسيح",
-   "file": null,
+   "file": "files/audio/audio-051.mp3",
    "secs": 1969,
    "date": "2026-02-03",
    "series": "محاضرة صوتية",
-   "srcName": "التجسد_و_الطبيعة_الناسوتية_للمسيح.mp3",
-   "_pendingFile": "files/audio/audio-051.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "التجسد_و_الطبيعة_الناسوتية_للمسيح.mp3"
   },
   {
    "title": "المسيحية والجسد ابونا ابانوب",
-   "file": null,
+   "file": "files/audio/audio-052.mp3",
    "secs": 2265,
    "date": "2026-02-23",
    "series": "محاضرة صوتية",
-   "srcName": "المسيحية والجسد ابونا ابانوب.mp3",
-   "_pendingFile": "files/audio/audio-052.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "المسيحية والجسد ابونا ابانوب.mp3"
   },
   {
    "title": "البدلية العقابية",
-   "file": null,
+   "file": "files/audio/audio-053.mp3",
    "secs": 1933,
    "date": "2026-02-23",
    "series": "محاضرة صوتية",
-   "srcName": "البدلية العقابية.mp3",
-   "_pendingFile": "files/audio/audio-053.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "البدلية العقابية.mp3"
   },
   {
    "title": "شبهات حول لاهوت المسيح (٢)",
@@ -540,23 +436,19 @@
   },
   {
    "title": "شبهات حول لاهوت المسيح (3)",
-   "file": null,
+   "file": "files/audio/audio-055.mp3",
    "secs": 1892,
    "date": "2026-03-04",
    "series": "محاضرة صوتية",
-   "srcName": "شبهات حول لاهوت المسيح (3).mp3",
-   "_pendingFile": "files/audio/audio-055.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "شبهات حول لاهوت المسيح (3).mp3"
   },
   {
    "title": "شبهات حول لاهوت المسيح (4)",
-   "file": null,
+   "file": "files/audio/audio-056.mp3",
    "secs": 537,
    "date": "2026-03-04",
    "series": "محاضرة صوتية",
-   "srcName": "شبهات حول لاهوت المسيح (4).mp3",
-   "_pendingFile": "files/audio/audio-056.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "شبهات حول لاهوت المسيح (4).mp3"
   },
   {
    "title": "المنظور الروحي لسفر نشيد الأنشاد 2",
@@ -569,13 +461,11 @@
   },
   {
    "title": "قراءات الكنيسة أبونا أندرو",
-   "file": null,
+   "file": "files/audio/audio-058.mp3",
    "secs": 2778,
    "date": "2026-04-26",
    "series": "محاضرة صوتية",
-   "srcName": "قراءات الكنيسة أبونا أندرو.mp3",
-   "_pendingFile": "files/audio/audio-058.mp3",
-   "note": "الملف بيتحمّل على الموقع، موجود على التليجرام لحد ساعتها"
+   "srcName": "قراءات الكنيسة أبونا أندرو.mp3"
   },
   {
    "title": "تسجيل صوتي · منشور ٥٧",
