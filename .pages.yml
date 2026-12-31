@@ -1,8 +1,8 @@
-# لوحة تحكم الموقع — Pages CMS
+# لوحة تحكم الموقع — Pages CMS (pagescms.org)
+# الصور المرفوعة من اللوحة تتخزن في assets/cards/v2 وتظهر في مكتبة الوسائط.
 media:
   input: assets/cards/v2
   output: /assets/cards/v2
-  categories: [image]
 
 content:
   - name: publications
@@ -18,16 +18,18 @@ content:
           - {name: title, label: العنوان, type: string, required: true}
           - name: section
             label: القسم
-            type: select
-            options: {list: [العقيدة, البدع والطوائف, الكتاب المقدس, الطقس والأسرار, اللاهوت الروحي, القديسون والعذراء, اللاهوت المقارن]}
+            type: string
+            description: "اكتب اسم القسم زي ما هو بالظبط: العقيدة، البدع والطوائف، الكتاب المقدس، الطقس والأسرار، اللاهوت الروحي، القديسون والعذراء، اللاهوت المقارن"
           - {name: date, label: التاريخ, type: date}
           - {name: size, label: الحجم, type: string}
+          - {name: pages, label: عدد الصفحات, type: string}
           - {name: file, label: ملف PDF, type: string}
           - {name: imgdir, label: مجلد صور الصفحات, type: string}
-          - {name: pages, label: عدد الصفحات, type: string}
           - {name: post, label: رابط تليجرام, type: string}
-          - {name: image, label: صورة البطاقة, type: image, comment: "اتركها فاضية وتاخد الصورة الافتراضية للقسم"}
-      - {name: section_images, label: الصورة الافتراضية لكل قسم, type: object, fields: []}
+          - name: image
+            label: صورة البطاقة
+            type: image
+            description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم. ولو الصورة اتمسحت من المكتبة، البطاقة ترجع للصورة الافتراضية أو للبطاقة النصية من غير صورة."
 
   - name: audio
     label: الصوتيات
@@ -42,14 +44,17 @@ content:
           - {name: title, label: العنوان, type: string, required: true}
           - name: section
             label: القسم
-            type: select
-            options: {list: [العقيدة, البدع والطوائف, الكتاب المقدس, الطقس والأسرار, اللاهوت الروحي, القديسون والعذراء, اللاهوت المقارن]}
+            type: string
+            description: "اكتب اسم القسم زي ما هو بالظبط: العقيدة، البدع والطوائف، الكتاب المقدس، الطقس والأسرار، اللاهوت الروحي، القديسون والعذراء، اللاهوت المقارن"
           - {name: date, label: التاريخ, type: date}
           - {name: file, label: الملف الصوتي, type: string}
           - {name: secs, label: المدة بالثواني, type: string}
           - {name: series, label: السلسلة, type: string}
           - {name: srcName, label: الاسم الأصلي, type: string}
-          - {name: image, label: صورة البطاقة, type: image, comment: "اتركها فاضية وتاخد الصورة الافتراضية للقسم"}
+          - name: image
+            label: صورة البطاقة
+            type: image
+            description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم."
 
   - name: card-defaults
     label: الصورة الافتراضية لكل قسم
@@ -63,8 +68,3 @@ content:
         fields:
           - {name: section, label: القسم, type: string}
           - {name: image, label: الصورة, type: image}
-
-  - name: card-images
-    label: مكتبة صور البطاقات
-    type: media
-    path: assets/cards/v2
