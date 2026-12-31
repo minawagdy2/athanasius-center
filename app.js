@@ -402,7 +402,7 @@ document.addEventListener('keydown', e => {
 
 /* ---------------- section filters (publications + audio) ---------------- */
 document.querySelectorAll('.sec-chips').forEach(bar => {
-  const grid = bar.parentElement.querySelector('.grid');
+  const grid = (bar.closest('.section-block') || document).querySelector('.grid');
   if (!grid) return;
   bar.addEventListener('click', e => {
     const b = e.target.closest('.chip');

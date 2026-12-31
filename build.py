@@ -300,7 +300,7 @@ def footer():
   </div>
 </div>
 
-<script src="app.js?v=32"></script>
+<script src="app.js?v=33"></script>
 </body>
 </html>
 '''
