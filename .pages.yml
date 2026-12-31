@@ -30,6 +30,18 @@ content:
             label: صورة البطاقة
             type: image
             description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم. ولو الصورة اتمسحت من المكتبة، البطاقة ترجع للصورة الافتراضية أو للبطاقة النصية من غير صورة."
+          - name: imgpos
+            label: موضع الصورة
+            type: select
+            placeholder: "زي ما هي (وسط لفوق شوية)"
+            description: "الشريط اللي فوق الكارت عريض وقصير، فالصورة بتتقص. اختار الجزء اللي يبان: فوق، وسط، تحت. وأحسن مقاس ترفعه ١٢٠٠×٤٥٠ أو أعرض، وخلي اللي يهمك في نصها."
+            options:
+              values:
+                - {value: top, label: فوق}
+                - {value: upper, label: فوق شوية}
+                - {value: middle, label: وسط}
+                - {value: lower, label: تحت شوية}
+                - {value: bottom, label: تحت}
 
   - name: audio
     label: الصوتيات
@@ -55,6 +67,18 @@ content:
             label: صورة البطاقة
             type: image
             description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم."
+          - name: imgpos
+            label: موضع الصورة
+            type: select
+            placeholder: "زي ما هي (وسط لفوق شوية)"
+            description: "الشريط اللي فوق الكارت عريض وقصير، فالصورة بتتقص. اختار الجزء اللي يبان: فوق، وسط، تحت. وأحسن مقاس ترفعه ١٢٠٠×٤٥٠ أو أعرض، وخلي اللي يهمك في نصها."
+            options:
+              values:
+                - {value: top, label: فوق}
+                - {value: upper, label: فوق شوية}
+                - {value: middle, label: وسط}
+                - {value: lower, label: تحت شوية}
+                - {value: bottom, label: تحت}
 
   - name: card-defaults
     label: الصورة الافتراضية لكل قسم
