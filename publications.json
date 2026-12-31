@@ -131,7 +131,8 @@
       "pages": 6,
       "file": "files/pdf/pdf-013.pdf",
       "imgdir": "files/pubimg/013/",
-      "post": "https://t.me/minawagyd/15"
+      "post": "https://t.me/minawagyd/15",
+      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5.jpg"
     },
     {
       "title": "اكرام القديسين واجسادهم",
@@ -141,7 +142,8 @@
       "pages": 7,
       "file": "files/pdf/pdf-014.pdf",
       "imgdir": "files/pubimg/014/",
-      "post": "https://t.me/minawagyd/16"
+      "post": "https://t.me/minawagyd/16",
+      "image": "/assets/cards/v2/52c8dd67af15a68ac9b95dc56fe612a5-1.jpg"
     },
     {
       "title": "ليتورجية القداس الالهي 1",
@@ -151,7 +153,8 @@
       "pages": 3,
       "file": "files/pdf/pdf-015.pdf",
       "imgdir": "files/pubimg/015/",
-      "post": "https://t.me/minawagyd/17"
+      "post": "https://t.me/minawagyd/17",
+      "image": "/assets/cards/v2/1218f84ba541375f3883e3cab9284528.jpg"
     },
     {
       "title": "طبيعة المسيح",
@@ -205,7 +208,7 @@
       "post": "https://t.me/minawagyd/22"
     },
     {
-      "title": "كنيسة الخلاص ٢٩-٠١-٢٠٢٥ ٢٣.٤٧",
+      "title": "كنيسة الخلاص",
       "section": "العقيدة",
       "date": "2026-12-30",
       "size": "3 MB",
