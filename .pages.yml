@@ -22,7 +22,7 @@ content:
             description: "اكتب اسم القسم زي ما هو بالظبط: العقيدة، البدع والطوائف، الكتاب المقدس، الطقس والأسرار، اللاهوت الروحي، القديسون والعذراء، اللاهوت المقارن"
           - {name: date, label: التاريخ, type: date}
           - {name: size, label: الحجم, type: string}
-          - {name: pages, label: عدد الصفحات, type: string}
+          - {name: pages, label: عدد الصفحات, type: number}
           - {name: file, label: ملف PDF, type: string}
           - {name: imgdir, label: مجلد صور الصفحات, type: string}
           - {name: post, label: رابط تليجرام, type: string}
@@ -48,7 +48,7 @@ content:
             description: "اكتب اسم القسم زي ما هو بالظبط: العقيدة، البدع والطوائف، الكتاب المقدس، الطقس والأسرار، اللاهوت الروحي، القديسون والعذراء، اللاهوت المقارن"
           - {name: date, label: التاريخ, type: date}
           - {name: file, label: الملف الصوتي, type: string}
-          - {name: secs, label: المدة بالثواني, type: string}
+          - {name: secs, label: المدة بالثواني, type: number}
           - {name: series, label: السلسلة, type: string}
           - {name: srcName, label: الاسم الأصلي, type: string}
           - name: image
