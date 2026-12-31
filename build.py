@@ -74,13 +74,13 @@ e = html.escape
 # ---------------------------------------------------------------- card imagery
 import hashlib
 CARD_IMGS = {
- "العقيدة": ["doc-3.jpg","doc-4.jpg","doc-5.jpg"],
- "البدع والطوائف": ["heresy-6.jpg","heresy-19.jpg","heresy-20.jpg"],
- "الكتاب المقدس": ["bible-0.jpg","bible-1.jpg","bible-2.jpg"],
- "الطقس والأسرار": ["liturgy-7.jpg","liturgy-8.jpg","liturgy-17.jpg"],
- "اللاهوت الروحي": ["spirit-9.jpg","spirit-16.jpg"],
- "القديسون والعذراء": ["saints-10.jpg","saints-11.jpg","saints-12.jpg","saints-13.jpg","saints-15.jpg"],
- "اللاهوت المقارن": ["comp-18.jpg","comp-21.jpg"],
+ "العقيدة": ["creed-anthony.jpg","creed-lunette-cross.jpg","creed-frieze-grapes.jpg"],
+ "البدع والطوائف": ["heresy-knots.jpg","heresy-panel.jpg","heresy-capital.jpg"],
+ "الكتاب المقدس": ["bible-ambrosiano.jpg","bible-cbl813.jpg","bible-homily.jpg"],
+ "الطقس والأسرار": ["liturgy-isaac-band.jpg","liturgy-baptism.jpg","liturgy-feeding.jpg"],
+ "اللاهوت الروحي": ["spirit-ammonios.jpg","spirit-convent.jpg"],
+ "القديسون والعذراء": ["saints-michael.jpg","saints-john.jpg","saints-menas.jpg","saints-virgin.jpg"],
+ "اللاهوت المقارن": ["comp-kalabsha.jpg","comp-capital-figures.jpg"],
 }
 _ROT = {}
 def card_bg(sec, key):
@@ -248,7 +248,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
