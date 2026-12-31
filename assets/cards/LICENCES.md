@@ -35,7 +35,7 @@ creed-leaf-1           Leaf from a Coptic manuscript — Egypt, Coptic — CC0
 creed-leaf-2           Leaves from a Coptic manuscript — Egypt, Coptic — CC0
                        https://commons.wikimedia.org/wiki/File:Leaves_from_a_Coptic_Manuscript_MET_sf21-148-1as1.jpg
 heresy-knots           Fragment with gold foil and apotropaic interlacing knots — Egypt, Byzantine period, 300s-400s — CC0
-                       CV + "1983.140.c/1983.140.c_web.jpg
+                       https://www.clevelandart.org/art/1983.140.c
 heresy-panel           Ornamental panel from a ceiling, wood with paint — Egypt, Coptic period — CC0
                        https://www.clevelandart.org/art/1954.799
 heresy-capital         Engaged capital with animals, limestone — Egypt, Coptic period, 400s-500s — CC0
