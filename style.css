@@ -184,6 +184,9 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   opacity:0;transform:translateY(10px);
 }
 .card.in{animation:cardIn .4s var(--ease) forwards;animation-delay:calc(var(--i,0) * 35ms)}
+/* the filter sets the hidden attribute; .card's own display:flex would beat
+   the user-agent [hidden] rule, so state it explicitly here */
+.card[hidden]{display:none}
 @keyframes cardIn{to{opacity:1;transform:none}}
 .card:hover{border-color:var(--line-2);box-shadow:0 6px 22px rgba(31,21,18,.07);transform:translateY(-2px)}
 .thumb{position:relative;aspect-ratio:16/9;background:var(--paper-2);overflow:hidden;display:block}
