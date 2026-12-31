@@ -1,45 +1,73 @@
-"""Bake the card imagery: Coptic / Nubian Christian art, or non-figurative
+"""Bake the card imagery: Coptic or Nubian Christian art, or non-figurative
 ornament, architecture, textile and manuscript. PD or CC0 only.
 
-Each entry: output name -> (source url, vertical centering for the 1200x800 crop).
-Run from assets/cards/ (or anywhere; paths are relative to this file).
+Entry: output name -> (source, vertical centering for the 3:2 crop).
+A source starting with "c:" is a Wikimedia Commons file name; "u:" is a direct
+image URL (the Cleveland Museum of Art open-access CDN).
 """
-import os, subprocess, sys
+import os, subprocess, sys, urllib.parse
 from PIL import Image, ImageOps, ImageEnhance
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "src")
 OUT = os.path.join(HERE, "v2")
+CV = "u:https://openaccess-cdn.clevelandart.org/"
 
 MAP = {
  # العقيدة
- "creed-anthony": ("https://commons.wikimedia.org/wiki/Special:FilePath/Anthony%20the%20Great%20(coptic%20icon,%2019-20%20c.,%20priv.%20coll).jpg?width=1600", 0.30),
- "creed-lunette-cross": ("https://openaccess-cdn.clevelandart.org/1955.63/1955.63_web.jpg", 0.50),
- "creed-frieze-grapes": ("https://openaccess-cdn.clevelandart.org/1955.60/1955.60_web.jpg", 0.50),
+ "creed-anthony": ("c:Anthony the Great (coptic icon, 19-20 c., priv. coll).jpg", 0.30),
+ "creed-lunette-cross": (CV + "1955.63/1955.63_web.jpg", 0.50),
+ "creed-frieze-grapes": (CV + "1955.60/1955.60_web.jpg", 0.50),
+ "creed-cross-square": ("c:Square (Egypt), 3rd–4th century (CH 18130195).jpg", 0.50),
+ "creed-cross-niche": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Deesis chapel, niche of the Precious Cross - MSBZ004 B150 - Dumbarton Oaks.jpg", 0.45),
+ "creed-hanging": (CV + "1982.73/1982.73_web.jpg", 0.50),
+ "creed-roundel": ("c:Roundel - Google Art Project.jpg", 0.50),
+ "creed-tabula": ("c:Tabula, BK-NM-11836.jpg", 0.50),
+ "creed-leaf-1": ("c:Leaf from a Coptic Manuscript MET sf21-148-4s1.jpg", 0.45),
+ "creed-leaf-2": ("c:Leaves from a Coptic Manuscript MET sf21-148-1as1.jpg", 0.45),
  # البدع والطوائف
- "heresy-knots": ("https://openaccess-cdn.clevelandart.org/1983.140.c/1983.140.c_web.jpg", 0.50),
- "heresy-panel": ("https://openaccess-cdn.clevelandart.org/1954.799/1954.799_web.jpg", 0.50),
- "heresy-capital": ("https://openaccess-cdn.clevelandart.org/1955.64/1955.64_web.jpg", 0.50),
+ "heresy-knots": (CV + "1983.140.c/1983.140.c_web.jpg", 0.50),
+ "heresy-panel": (CV + "1954.799/1954.799_web.jpg", 0.50),
+ "heresy-capital": (CV + "1955.64/1955.64_web.jpg", 0.50),
+ "heresy-tapestry": ("c:Coptic tapestry MBA Rennes D.06.5.78.2.jpg", 0.50),
+ "heresy-lowe": ("c:Coptic textile fragment, 4th or 5th century, Lowe Art Museum.JPG", 0.50),
+ "heresy-neck": (CV + "1982.81/1982.81_web.jpg", 0.50),
  # الكتاب المقدس
- "bible-ambrosiano": ("https://commons.wikimedia.org/wiki/Special:FilePath/Ambrosiano%20O39%20sup.jpg?width=1600", 0.50),
- "bible-cbl813": ("https://commons.wikimedia.org/wiki/Special:FilePath/Page%20from%20Coptic%20manuscript%20of%20the%20'Pauline%20Epistles%20%26%20Gospel%20of%20John'%20(CBL%20Cpt%20813,%20f.3r).jpg?width=1600", 0.40),
- "bible-homily": ("https://openaccess-cdn.clevelandart.org/1954.590/1954.590_web.jpg", 0.50),
+ "bible-ambrosiano": ("c:Ambrosiano O39 sup.jpg", 0.50),
+ "bible-cbl813": ("c:Page from Coptic manuscript of the 'Pauline Epistles & Gospel of John' (CBL Cpt 813, f.3r).jpg", 0.40),
+ "bible-homily": (CV + "1954.590/1954.590_web.jpg", 0.50),
+ "bible-leaf-3": ("c:Manuscript Leaf Fragment MET sf38-9-2s1.jpg", 0.45),
+ "bible-leaf-4": ("c:Manuscript Leaf Fragment MET sf38-9-3s1.jpg", 0.45),
  # الطقس والأسرار
- "liturgy-isaac-band": ("https://commons.wikimedia.org/wiki/Special:FilePath/Band,%20The%20Sacrifice%20of%20Isaac,%206th%E2%80%938th%20century%20(CH%2018130281).jpg?width=1600", 0.50),
- "liturgy-baptism": ("https://commons.wikimedia.org/wiki/Special:FilePath/Baptism%20(coptic%20icon).jpg?width=1600", 0.40),
- "liturgy-feeding": ("https://commons.wikimedia.org/wiki/Special:FilePath/Christ%20feeding%20the%20multitude.jpg?width=1600", 0.40),
+ "liturgy-isaac-band": ("c:Band, The Sacrifice of Isaac, 6th–8th century (CH 18130281).jpg", 0.50),
+ "liturgy-baptism": ("c:Baptism (coptic icon).jpg", 0.40),
+ "liturgy-feeding": ("c:Christ feeding the multitude.jpg", 0.40),
+ "liturgy-curtain": ("c:Curtain - Google Art Project.jpg", 0.50),
+ "liturgy-resist": (CV + "1951.400/1951.400_web.jpg", 0.50),
+ "liturgy-shawl": ("c:Shawl fragment, Egypt, 4th century AD, linen tabby with wool tapestry insert - Patricia Harris Gallery of Textiles & Costume, Royal Ontario Museum - DSC09385.JPG", 0.50),
  # اللاهوت الروحي
- "spirit-ammonios": ("https://commons.wikimedia.org/wiki/Special:FilePath/Faras%20Hermit%20Ammonios.jpg?width=1600", 0.35),
- "spirit-convent": ("https://commons.wikimedia.org/wiki/Special:FilePath/LOWTH(1855)%20-%201.329%20COPT%20CONVENT%20ON%20THE%20AFRICAN%20DESERT%20BYABYDOS.jpg?width=1600", 0.55),
+ "spirit-ammonios": ("c:Faras Hermit Ammonios.jpg", 0.35),
+ "spirit-convent": ("c:LOWTH(1855) - 1.329 COPT CONVENT ON THE AFRICAN DESERT BYABYDOS.jpg", 0.55),
+ "spirit-monastery": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Interior - MSBZ004 A1 - Dumbarton Oaks.jpg", 0.45),
  # القديسون والعذراء
- "saints-michael": ("https://commons.wikimedia.org/wiki/Special:FilePath/Coptic%20Icon%20of%20the%20Archangel%20Michael.jpg?width=1600", 0.30),
- "saints-john": ("https://commons.wikimedia.org/wiki/Special:FilePath/John%20baptist%20coptic.jpg?width=1600", 0.30),
- "saints-menas": ("https://openaccess-cdn.clevelandart.org/1999.230/1999.230_web.jpg", 0.50),
- "saints-virgin": ("https://openaccess-cdn.clevelandart.org/1967.144/1967.144_web.jpg", 0.45),
+ "saints-michael": ("c:Coptic Icon of the Archangel Michael.jpg", 0.30),
+ "saints-john": ("c:John baptist coptic.jpg", 0.30),
+ "saints-menas": (CV + "1999.230/1999.230_web.jpg", 0.50),
+ "saints-virgin": (CV + "1967.144/1967.144_web.jpg", 0.45),
+ "saints-archangel-faras": ("c:Faras - Archangel Michael with a horn trumpet and an orb - Google Art Project.jpg", 0.30),
+ "saints-khurus-michael": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Khurus, arch, Archangel Michael - MSBZ004 A114 - Dumbarton Oaks.jpg", 0.45),
+ "saints-nativity-faras": ("c:Nativity of Jesus Christ from Faras Cathedral.jpg", 0.45),
  # اللاهوت المقارن
- "comp-kalabsha": ("https://commons.wikimedia.org/wiki/Special:FilePath/Christian%20wall%20painting%20from%20Kalabsha,%20Nubia.png?width=1600", 0.50),
- "comp-capital-figures": ("https://openaccess-cdn.clevelandart.org/1955.61/1955.61_web.jpg", 0.50),
+ "comp-kalabsha": ("c:Christian wall painting from Kalabsha, Nubia.png", 0.50),
+ "comp-capital-figures": (CV + "1955.61/1955.61_web.jpg", 0.50),
+ "comp-madonna-faras": ("c:Faras Madonna and Child.jpg", 0.35),
 }
+
+def url_for(src):
+    if src.startswith("c:"):
+        name = src[2:]
+        return "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(name.replace(" ", "_")) + "?width=1600"
+    return src[2:]
 
 os.makedirs(SRC, exist_ok=True); os.makedirs(OUT, exist_ok=True)
 
@@ -50,14 +78,14 @@ for i in range(256):
     curve.append(int(round(max(0.0, min(1.0, y)) * 255)))
 
 only = set(sys.argv[1:])
-for name, (url, cy) in MAP.items():
+for name, (src, cy) in MAP.items():
     if only and name not in only:
         continue
     raw = os.path.join(SRC, name + ".img")
     if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
-        subprocess.run(["curl", "-sL", "--max-time", "90", "-A", "InstinctSiteBuild/1.0", "-o", raw, url], check=False)
+        subprocess.run(["curl", "-sL", "--max-time", "90", "-A", "InstinctSiteBuild/1.0", "-o", raw, url_for(src)], check=False)
     if not os.path.exists(raw) or os.path.getsize(raw) < 5000:
-        print("FAIL", name); continue
+        print("FAIL", name, url_for(src)); continue
     im = Image.open(raw); im = ImageOps.exif_transpose(im).convert("RGB")
     im = ImageOps.fit(im, (1200, 800), method=Image.LANCZOS, centering=(0.5, cy))
     g = ImageOps.autocontrast(im.convert("L"), cutoff=1).point(curve)

@@ -74,13 +74,13 @@ e = html.escape
 # ---------------------------------------------------------------- card imagery
 import hashlib
 CARD_IMGS = {
- "العقيدة": ["creed-anthony.jpg","creed-lunette-cross.jpg","creed-frieze-grapes.jpg"],
- "البدع والطوائف": ["heresy-knots.jpg","heresy-panel.jpg","heresy-capital.jpg"],
- "الكتاب المقدس": ["bible-ambrosiano.jpg","bible-cbl813.jpg","bible-homily.jpg"],
- "الطقس والأسرار": ["liturgy-isaac-band.jpg","liturgy-baptism.jpg","liturgy-feeding.jpg"],
- "اللاهوت الروحي": ["spirit-ammonios.jpg","spirit-convent.jpg"],
- "القديسون والعذراء": ["saints-michael.jpg","saints-john.jpg","saints-menas.jpg","saints-virgin.jpg"],
- "اللاهوت المقارن": ["comp-kalabsha.jpg","comp-capital-figures.jpg"],
+ "العقيدة": ["creed-anthony.jpg","creed-lunette-cross.jpg","creed-frieze-grapes.jpg","creed-cross-square.jpg","creed-cross-niche.jpg","creed-hanging.jpg","creed-roundel.jpg","creed-tabula.jpg","creed-leaf-1.jpg","creed-leaf-2.jpg"],
+ "البدع والطوائف": ["heresy-knots.jpg","heresy-panel.jpg","heresy-capital.jpg","heresy-tapestry.jpg","heresy-lowe.jpg","heresy-neck.jpg"],
+ "الكتاب المقدس": ["bible-ambrosiano.jpg","bible-cbl813.jpg","bible-homily.jpg","bible-leaf-3.jpg","bible-leaf-4.jpg"],
+ "الطقس والأسرار": ["liturgy-isaac-band.jpg","liturgy-baptism.jpg","liturgy-feeding.jpg","liturgy-curtain.jpg","liturgy-resist.jpg","liturgy-shawl.jpg"],
+ "اللاهوت الروحي": ["spirit-ammonios.jpg","spirit-convent.jpg","spirit-monastery.jpg"],
+ "القديسون والعذراء": ["saints-michael.jpg","saints-john.jpg","saints-menas.jpg","saints-virgin.jpg","saints-archangel-faras.jpg","saints-khurus-michael.jpg","saints-nativity-faras.jpg"],
+ "اللاهوت المقارن": ["comp-kalabsha.jpg","comp-capital-figures.jpg","comp-madonna-faras.jpg"],
 }
 _ROT = {}
 def card_bg(sec, key):
