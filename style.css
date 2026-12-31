@@ -244,7 +244,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .cross-shimmer::before{
     content:"";position:absolute;top:-10%;bottom:-10%;left:-55%;right:-55%;
     background:linear-gradient(103deg,rgba(201,168,98,0) 41%,rgba(201,168,98,.5) 50%,rgba(201,168,98,0) 59%);
-    opacity:0;
+    animation:crossSweep 12s linear infinite;will-change:transform;
   }
 }
 @keyframes crossSweep{from{transform:translate3d(-38%,0,0)}to{transform:translate3d(38%,0,0)}}
