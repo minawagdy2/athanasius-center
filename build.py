@@ -82,12 +82,29 @@ CARD_IMGS = {
  "القديسون والعذراء": ["saints-michael.jpg","saints-john.jpg","saints-menas.jpg","saints-virgin.jpg","saints-archangel-faras.jpg","saints-khurus-michael.jpg","saints-nativity-faras.jpg"],
  "اللاهوت المقارن": ["comp-kalabsha.jpg","comp-capital-figures.jpg","comp-madonna-faras.jpg"],
 }
+# Per-section default image, set from the dashboard (card-defaults.json).
+# Missing or deleted images fall back to the section rotation, and if that is
+# empty the card renders with no image at all (the plain typographic card).
+DEFAULTS = {}
+try:
+    _d = json.load(open(os.path.join(HERE, "card-defaults.json"), encoding="utf-8"))
+    DEFAULTS = {r["section"]: r["image"] for r in _d.get("defaults", []) if r.get("section") and r.get("image")}
+except Exception:
+    DEFAULTS = {}
+
+def _img_ok(name):
+    if not name: return ""
+    base = os.path.basename(str(name))
+    return base if os.path.exists(os.path.join(HERE, "assets", "cards", "v2", base)) else ""
+
 _ROT = {}
-def card_bg(sec, key):
+def card_bg(sec, key, image=None):
     imgs = CARD_IMGS.get(sec or "") or CARD_IMGS["اللاهوت الروحي"]
-    if not imgs: return "", ""
     i = _ROT.get(sec, 0); _ROT[sec] = i + 1
-    f = imgs[i % len(imgs)]
+    f = _img_ok(image) or _img_ok(DEFAULTS.get(sec or ""))
+    if not f:
+        if not imgs: return "", ""
+        f = imgs[i % len(imgs)]
     return " has-bg", f'<span class="card-bg" aria-hidden="true"><img src="assets/cards/v2/{f}" alt="" loading="lazy" decoding="async" width="1200" height="800"></span>'
 
 # ---------------------------------------------------------------- cards
@@ -120,7 +137,7 @@ def pub_card(p):
         tag = '<span class="card-tag">على التليجرام</span>'
         extra = ""
     sec = p.get("section")
-    bgcls, bgimg = card_bg(sec, p["title"])
+    bgcls, bgimg = card_bg(sec, p["title"], p.get("image"))
     return f'''<a class="card pub in{bgcls}" href="{e(href)}"{extra} data-section="{e(sec or "")}" target="_blank" rel="noopener">
         {bgimg}
         <span class="card-body">
@@ -143,7 +160,7 @@ def audio_card(a):
           <span class="ptime"><span class="cur">٠:٠٠</span><span class="sep">/</span><span class="tot">٠:٠٠</span></span>
           <button class="prate" type="button" dir="ltr" aria-label="سرعة التشغيل">1×</button>
         </span>'''
-        bgcls, bgimg = card_bg(a.get("section"), a["title"])
+        bgcls, bgimg = card_bg(a.get("section"), a["title"], a.get("image"))
         return f'''<div class="card audio-card in{bgcls}" data-src="{e(a["file"])}" data-title="{e(a["title"])}" data-section="{e(a.get("section") or "")}">
         {bgimg}
         <span class="card-body">
@@ -154,7 +171,7 @@ def audio_card(a):
           {body}
         </span>
       </div>'''
-    bgcls, bgimg = card_bg(a.get("section"), a["title"])
+    bgcls, bgimg = card_bg(a.get("section"), a["title"], a.get("image"))
     return f'''<a class="card audio-card in{bgcls}" href="{e(href)}" target="_blank" rel="noopener" data-section="{e(a.get("section") or "")}">
         {bgimg}
         <span class="card-body">
