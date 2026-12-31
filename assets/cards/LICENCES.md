@@ -72,8 +72,8 @@ spirit-ammonios        Faras Hermit Ammonios, wall painting — Faras Cathedral,
                        https://commons.wikimedia.org/wiki/File:Faras_Hermit_Ammonios.jpg
 spirit-convent         Coptic convent on the African desert by Abydos, engraving — 1855 — PD
                        https://commons.wikimedia.org/wiki/File:LOWTH%281855%29_-_1.329_COPT_CONVENT_ON_THE_AFRICAN_DESERT_BYABYDOS.jpg
-spirit-monastery       Interior of the Church of Saint Anthony, Monastery of Saint Anthony — Egypt — CC0
-                       https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anthony%2C_Monastery_of_Saint_Anthony%2C_Egypt_-_Interior_-_MSBZ004_A1_-_Dumbarton_Oaks.jpg
+spirit-monastery       Corridor (Dahliz) of the Church of Saint Anthony, Monastery of Saint Anthony — Egypt — CC0
+                       https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anthony%2C_Monastery_of_Saint_Anthony%2C_Egypt_-_Corridor_%28Dahliz%29_-_MSBZ004_A12_-_Dumbarton_Oaks.jpg
 saints-michael         The Archangel Michael, Coptic icon, Coptic Museum — Cairo, 18th c. — PD
                        https://commons.wikimedia.org/wiki/File:Coptic_Icon_of_the_Archangel_Michael.jpg
 saints-john            Coptic icon of John the Baptist — Coptic, before 19th c. — PD
@@ -84,8 +84,8 @@ saints-virgin          Icon of the Virgin and Child, wool and dye — Egypt, Byz
                        https://www.clevelandart.org/art/1967.144
 saints-archangel-faras Archangel Michael with a horn and an orb, wall painting — Faras Cathedral, Nubia — PD
                        https://commons.wikimedia.org/wiki/File:Faras_-_Archangel_Michael_with_a_horn_trumpet_and_an_orb_-_Google_Art_Project.jpg
-saints-khurus-michael  Khurus arch, Archangel Michael, wall painting, Monastery of Saint Anthony — Egypt, Coptic — CC0
-                       https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anthony%2C_Monastery_of_Saint_Anthony%2C_Egypt_-_Khurus%2C_arch%2C_Archangel_Michael_-_MSBZ004_A114_-_Dumbarton_Oaks.jpg
+saints-khurus-michael  Khurus, north wall, Saint George, wall painting, Monastery of Saint Anthony — Egypt, Coptic — CC0
+                       https://commons.wikimedia.org/wiki/File:Church_of_Saint_Anthony%2C_Monastery_of_Saint_Anthony%2C_Egypt_-_Khurus%2C_north_wall%2C_Saint_George_-_MSBZ004_A3_-_Dumbarton_Oaks.jpg
 saints-nativity-faras  The Nativity, wall painting — Faras Cathedral, 11th c. — PD
                        https://commons.wikimedia.org/wiki/File:Nativity_of_Jesus_Christ_from_Faras_Cathedral.jpg
 comp-kalabsha          Christian wall painting from Kalabsha — Nubia — PD

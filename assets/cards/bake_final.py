@@ -48,14 +48,14 @@ MAP = {
  # اللاهوت الروحي
  "spirit-ammonios": ("c:Faras Hermit Ammonios.jpg", 0.35),
  "spirit-convent": ("c:LOWTH(1855) - 1.329 COPT CONVENT ON THE AFRICAN DESERT BYABYDOS.jpg", 0.55),
- "spirit-monastery": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Interior - MSBZ004 A1 - Dumbarton Oaks.jpg", 0.45),
+ "spirit-monastery": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Corridor (Dahliz) - MSBZ004 A12 - Dumbarton Oaks.jpg", 0.45),
  # القديسون والعذراء
  "saints-michael": ("c:Coptic Icon of the Archangel Michael.jpg", 0.30),
  "saints-john": ("c:John baptist coptic.jpg", 0.30),
  "saints-menas": (CV + "1999.230/1999.230_web.jpg", 0.50),
  "saints-virgin": (CV + "1967.144/1967.144_web.jpg", 0.45),
  "saints-archangel-faras": ("c:Faras - Archangel Michael with a horn trumpet and an orb - Google Art Project.jpg", 0.30),
- "saints-khurus-michael": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Khurus, arch, Archangel Michael - MSBZ004 A114 - Dumbarton Oaks.jpg", 0.45),
+ "saints-khurus-michael": ("c:Church of Saint Anthony, Monastery of Saint Anthony, Egypt - Khurus, north wall, Saint George - MSBZ004 A3 - Dumbarton Oaks.jpg", 0.40),
  "saints-nativity-faras": ("c:Nativity of Jesus Christ from Faras Cathedral.jpg", 0.45),
  # اللاهوت المقارن
  "comp-kalabsha": ("c:Christian wall painting from Kalabsha, Nubia.png", 0.50),
