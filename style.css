@@ -537,14 +537,14 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .bk-pages{
   left:0;width:var(--bd,8px);transform-origin:0 50%;
   transform:rotateY(-90deg) translateX(calc(var(--bd,8px) / -2)) translateZ(-0.75px);
-  background-color:#f7f1e2;background-size:auto;
-  background-image:repeating-linear-gradient(180deg,#fdfaf1 0 2px,#e7dcc4 2px 3px);
+  background-color:#e8dcc0;background-size:auto;
+  background-image:repeating-linear-gradient(180deg,#f6eedb 0 2px,#d9c9a6 2px 3px);
 }
 .bk-top{
   width:174px;height:var(--bd,8px);transform-origin:50% 0;
   transform:rotateX(90deg) translateY(calc(var(--bd,8px) / -2)) translateZ(-0.75px);
-  background-color:#f7f1e2;background-size:auto;
-  background-image:repeating-linear-gradient(90deg,#fdfaf1 0 2px,#e7dcc4 2px 3px);
+  background-color:#e8dcc0;background-size:auto;
+  background-image:repeating-linear-gradient(90deg,#f6eedb 0 2px,#d9c9a6 2px 3px);
 }
 .bk-front.noimg{
   background:linear-gradient(155deg,#4a1414,#2a0a10 68%,#3a1017);
