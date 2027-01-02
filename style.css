@@ -618,3 +618,6 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 
 /* وقفة الكتاب: ميل بسيط لتحت عشان بلوك الورق يبان من فوق، والكعب على اليمين */
 .bk3d{transform:rotateX(9deg) rotateY(-24deg)}
+@media (max-width:520px){
+  .bk-spine,.bk-pages{height:214px}
+}
