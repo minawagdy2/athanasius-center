@@ -520,7 +520,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 }
 /* كل الأوجه: مفيش حدود ولا ظل داخلي فاتح، ومفيش تدوير أركان عشان المفصل يبقى مقفول */
 .bk-face{
-  position:absolute;top:0;left:0;width:174px;height:246px;
+  position:absolute;top:0;left:0;width:100%;height:100%;
   border:0;border-radius:0;box-shadow:none;outline:0;
   background-color:#3a1017;background-repeat:no-repeat;background-position:center;background-size:cover;
 }
@@ -541,7 +541,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   background-image:repeating-linear-gradient(180deg,#f6eedb 0 2px,#d9c9a6 2px 3px);
 }
 .bk-top{
-  width:174px;height:var(--bd,8px);transform-origin:50% 0;
+  width:100%;height:var(--bd,8px);transform-origin:50% 0;
   transform:rotateX(90deg) translateY(calc(var(--bd,8px) / -2)) translateZ(-0.75px);
   background-color:#e8dcc0;background-size:auto;
   background-image:repeating-linear-gradient(90deg,#f6eedb 0 2px,#d9c9a6 2px 3px);
@@ -583,8 +583,7 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .shelf-books{gap:20px 12px}
   .shelf-rail{top:208px;width:min(320px,calc(100% - 24px))}
   .bk{width:164px}
-  .bk-btn,.bk3d,.bk-front,.bk-back,.bk-top{width:152px}
-  .bk-btn,.bk3d,.bk-front,.bk-back{height:214px}
+  .bk-btn,.bk3d{width:152px;height:214px}
   .bk::after{top:204px;width:132px;height:12px}
   .bk-title{font-size:14.5px;max-width:160px}
 }
