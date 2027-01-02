@@ -280,7 +280,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=51">
+<link rel="stylesheet" href="style.css?v=52">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
@@ -642,7 +642,7 @@ def book_card(p):
         btn = f'<a class="btn ghost bk-open" href="{e(p.get("post") or "#")}" target="_blank" rel="noopener">على التليجرام</a>'
     meta = " · ".join([x for x in [p.get("author") or "", ar_size(p.get("size")),
                                    ("%s صفحة" % ar(p["pages"])) if p.get("pages") else ""] if x])
-    depth = max(9, min(34, round(8 + (p.get("pages") or 0) * 0.35)))
+    depth = max(6, min(10, round(4 + (p.get("pages") or 0) * 0.12)))
     return f'''<article class="bk" data-stage="{e(p.get("stage"))}" style="--bd:{depth}px">
         <button class="bk-btn" type="button" aria-pressed="false" aria-label="اقلب الكتاب: {e(p["title"])}">
           <span class="bk3d">

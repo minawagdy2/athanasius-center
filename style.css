@@ -497,23 +497,54 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   box-shadow:0 14px 22px -12px rgba(20,6,11,.62), inset 0 1px 0 rgba(232,199,146,.42), inset 0 -1px 0 rgba(0,0,0,.55);
 }
 
-.bk{width:198px;display:flex;flex-direction:column;align-items:center;position:relative}
+/* ============ رف الكتب: كتاب مجسّم ============ */
+.shelf{position:relative;padding:0 0 6px}
+.shelf-books{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:26px 30px;position:relative;z-index:2}
+.shelf-rail{
+  position:absolute;top:240px;left:50%;right:auto;transform:translateX(-50%);
+  width:min(560px,calc(100% - 40px));height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(90,22,29,0),#5a161d 12%,#8a6a1f 50%,#5a161d 88%,rgba(90,22,29,0));
+  box-shadow:0 7px 16px -6px rgba(58,13,20,.45),0 1px 0 rgba(232,199,146,.35);
+  pointer-events:none;z-index:1;
+}
+.bk{width:198px;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
 .bk-btn{
   background:none;border:0;padding:0;margin:0;cursor:pointer;display:block;
-  width:174px;height:246px;perspective:1200px;position:relative;
+  width:174px;height:246px;perspective:1400px;position:relative;
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:3;
 }
 .bk3d{
   position:relative;display:block;width:174px;height:246px;
-  transform-style:preserve-3d;
-  transform:rotateX(6deg) rotateY(-19deg);
-  transition:transform .95s cubic-bezier(.22,.61,.36,1);
+  transform-style:preserve-3d;background:#3a1017;
+  transform:rotateX(4deg) rotateY(-22deg);
 }
-.bk:hover .bk3d,.bk-btn:focus-visible .bk3d,.bk.turned .bk3d{transform:rotateX(3deg) rotateY(161deg)}
-.bk-face{position:absolute;top:0;left:0;width:174px;height:246px;border-radius:2px}
-.bk-front{
-  transform:translateZ(calc(var(--bd,30px) / 2));
-  background:#3a1017 center/cover no-repeat;
-  box-shadow:inset 0 0 0 1px rgba(232,199,146,.38),inset -16px 0 20px -14px rgba(0,0,0,.55);
+/* كل الأوجه: مفيش حدود ولا ظل داخلي فاتح، ومفيش تدوير أركان عشان المفصل يبقى مقفول */
+.bk-face{
+  position:absolute;top:0;left:0;width:174px;height:246px;
+  border:0;border-radius:0;box-shadow:none;outline:0;
+  background-color:#3a1017;background-repeat:no-repeat;background-position:center;background-size:cover;
+}
+.bk-front{transform:translateZ(calc(var(--bd,8px) / 2))}
+.bk-front:not(.noimg){box-shadow:inset -9px 0 12px -10px rgba(0,0,0,.5)}
+.bk-back{transform:translateZ(calc(var(--bd,8px) / -2)) rotateY(180deg);background-color:#2a0a10}
+/* الكعب: مستوي عند حد الكتاب بالظبط، ومزحوط 0.75px لجوّه عشان يغطّي أي خط */
+.bk-spine{
+  left:auto;right:0;width:var(--bd,8px);transform-origin:100% 50%;
+  transform:rotateY(90deg) translateX(calc(var(--bd,8px) / 2)) translateZ(-0.75px);
+  background-size:100% 100%;
+}
+/* بلوك الورق: نفس الحكاية من الناحية التانية */
+.bk-pages{
+  left:0;width:var(--bd,8px);transform-origin:0 50%;
+  transform:rotateY(-90deg) translateX(calc(var(--bd,8px) / -2)) translateZ(-0.75px);
+  background-color:#f7f1e2;background-size:auto;
+  background-image:repeating-linear-gradient(180deg,#fdfaf1 0 2px,#e7dcc4 2px 3px);
+}
+.bk-top{
+  width:174px;height:var(--bd,8px);transform-origin:50% 0;
+  transform:rotateX(90deg) translateY(calc(var(--bd,8px) / -2)) translateZ(-0.75px);
+  background-color:#f7f1e2;background-size:auto;
+  background-image:repeating-linear-gradient(90deg,#fdfaf1 0 2px,#e7dcc4 2px 3px);
 }
 .bk-front.noimg{
   background:linear-gradient(155deg,#4a1414,#2a0a10 68%,#3a1017);
@@ -523,25 +554,11 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .bk-front.noimg::after{content:"";position:absolute;inset:9px;border:1px solid rgba(232,199,146,.42);pointer-events:none}
 .bk-front.noimg b{font-family:'Amiri',Georgia,serif;font-weight:700;font-size:15px;line-height:1.7;color:#e8c792;position:relative;z-index:1}
 .bk-orn{color:rgba(232,199,146,.75);font-size:11px;position:relative;z-index:1}
-.bk-back{transform:translateZ(calc(var(--bd,30px) / -2)) rotateY(180deg);background:#2a0a10;background-size:cover;background-position:center;background-repeat:no-repeat}
-.bk-spine{
-  width:var(--bd,30px);left:auto;right:0;transform-origin:right center;transform:rotateY(90deg) translateZ(calc(var(--bd,30px) / 2));
-  background:linear-gradient(90deg,#1d0709,#4a1414 42%,#2a0a10 100%);
-  box-shadow:inset 0 0 0 1px rgba(232,199,146,.16);
-}
-.bk-pages{
-  width:calc(var(--bd,30px) - 4px);left:calc(-1 * (var(--bd,30px) - 4px));transform-origin:left center;transform:rotateY(90deg) translateZ(calc(var(--bd,30px) / 2));
-  background:repeating-linear-gradient(180deg,#f6efe1 0 2px,#e4d8c2 2px 3px);
-  box-shadow:inset 0 0 12px rgba(120,90,50,.25);
-}
-.bk-top{
-  width:174px;height:var(--bd,30px);transform-origin:center top;transform:rotateX(90deg) translateZ(calc(var(--bd,30px) / -2));
-  background:linear-gradient(180deg,#f6efe1,#dccdb3);
-}
+/* ظل الكتاب على الرف: برّه الكتاب بس */
 .bk::after{
-  content:"";position:absolute;top:232px;left:50%;transform:translateX(-50%);
-  width:176px;height:22px;border-radius:50%;z-index:0;
-  background:radial-gradient(ellipse at center,rgba(20,6,11,.5),rgba(20,6,11,0) 72%);
+  content:"";position:absolute;top:236px;left:50%;transform:translateX(-50%);
+  width:150px;height:14px;border-radius:50%;pointer-events:none;z-index:0;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(58,13,20,.38),rgba(58,13,20,0) 72%);
 }
 .bk-info{position:relative;z-index:2;margin-top:26px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:7px}
 .bk-stage{
@@ -551,114 +568,27 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .bk-title{font-family:'Amiri',Georgia,serif;font-weight:700;font-size:16px;line-height:1.6;color:var(--maroon);margin:0;max-width:190px}
 .bk-meta{font-size:12px;color:rgba(58,16,23,.6);min-height:1em}
 .bk-open{margin-top:4px;padding:7px 16px;font-size:13px}
+
+/* الكتاب بيلف لوحده بهدوء، ويقف لما تلمسه */
+@keyframes bkSpin{
+  from{transform:rotateX(4deg) rotateY(-22deg)}
+  to{transform:rotateX(4deg) rotateY(338deg)}
+}
+.bk3d{animation:bkSpin 48s linear infinite}
+.bk:hover .bk3d,.bk:focus-within .bk3d{animation-play-state:paused}
+.bk.turned .bk3d{animation:none;transform:rotateX(4deg) rotateY(158deg)}
+
 @media (max-width:520px){
   .shelf-band{padding:20px 10px 0}
   .shelf-books{gap:20px 12px}
+  .shelf-rail{top:208px;width:min(320px,calc(100% - 24px))}
   .bk{width:164px}
   .bk-btn,.bk3d,.bk-front,.bk-back,.bk-top{width:152px}
   .bk-btn,.bk3d,.bk-front,.bk-back{height:214px}
-  .bk-top{height:var(--bd,26px);transform:rotateX(90deg) translateZ(calc(var(--bd,26px) / -2))}
-  .bk-front{transform:translateZ(calc(var(--bd,26px) / 2))}
-  .bk-back{transform:translateZ(calc(var(--bd,26px) / -2)) rotateY(180deg)}
-  .bk-spine{width:var(--bd,26px);transform:rotateY(90deg) translateZ(calc(var(--bd,26px) / 2))}
-  .bk-pages{width:calc(var(--bd,26px) - 4px);left:calc(-1 * (var(--bd,26px) - 4px));transform:rotateY(90deg) translateZ(calc(var(--bd,26px) / 2))}
-  .shelf-rail{top:208px}
-  .bk::after{top:200px;width:152px}
+  .bk::after{top:204px;width:132px;height:12px}
   .bk-title{font-size:14.5px;max-width:160px}
 }
 @media (prefers-reduced-motion:reduce){
-  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{transition:none;transform:rotateX(6deg) rotateY(-19deg)}
-}
-
-/* ---- حواف الكتاب: كعب من ناحية وبلوك ورق من الناحية التانية ---- */
-.bk-spine{
-  background:linear-gradient(90deg,#2f080d 0%,#5d151d 18%,#8b2a31 48%,#5d151d 76%,#2a070b 100%);
-  box-shadow:inset 0 0 0 1px rgba(232,199,146,.35),inset 0 10px 14px -10px rgba(0,0,0,.75),inset 0 -10px 14px -10px rgba(0,0,0,.75);
-}
-.bk-spine::after{
-  content:"";position:absolute;inset:6px 0;pointer-events:none;
-  background:repeating-linear-gradient(180deg,transparent 0 22px,rgba(232,199,146,.22) 22px 23px);
-}
-.bk-pages{
-  background:repeating-linear-gradient(180deg,#fdfaf1 0 2px,#e7dcc4 2px 3px),#f7f1e2;
-  box-shadow:inset 0 0 0 1px rgba(122,100,66,.4),inset 0 0 10px rgba(122,100,66,.25);
-}
-.bk-pages::after{
-  content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(90deg,rgba(0,0,0,.22),transparent 30%,transparent 70%,rgba(0,0,0,.18));
-}
-.bk-top{
-  background:repeating-linear-gradient(90deg,#fdfaf1 0 2px,#e7dcc4 2px 3px);
-  box-shadow:inset 0 0 0 1px rgba(122,100,66,.35);
-}
-/* مع إلغاء الحركة: مفيش انتقال، بس التقليب نفسه لازم يشتغل فورًا */
-@media (prefers-reduced-motion: reduce){
-  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{transition:none}
-  .bk:hover .bk3d,.bk.turned .bk3d{transform:rotateX(3deg) rotateY(161deg)}
-}
-
-/* ---- الرف: خط واحد نضيف، ومفيش حاجة بتاكل اللمسة ---- */
-.shelf-rail{
-  top:240px;left:50%;right:auto;transform:translateX(-50%);
-  width:min(560px,calc(100% - 40px));height:3px;border-radius:2px;
-  background:linear-gradient(90deg,rgba(90,22,29,0),#5a161d 12%,#8a6a1f 50%,#5a161d 88%,rgba(90,22,29,0));
-  box-shadow:0 7px 16px -6px rgba(58,13,20,.45),0 1px 0 rgba(232,199,146,.35);
-  pointer-events:none;z-index:1;
-}
-.bk::after{
-  pointer-events:none;top:236px;width:150px;height:14px;
-  background:radial-gradient(50% 50% at 50% 50%,rgba(58,13,20,.38),rgba(58,13,20,0) 72%);
-}
-.bk{position:relative;z-index:2}
-.bk-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:3}
-@media (max-width:520px){
-  .shelf-rail{top:208px;width:min(320px,calc(100% - 24px))}
-  .bk::after{top:204px;width:132px;height:12px}
-}
-
-/* وقفة الكتاب: ميل بسيط لتحت عشان بلوك الورق يبان من فوق، والكعب على اليمين */
-.bk3d{transform:rotateX(9deg) rotateY(-24deg)}
-@media (max-width:520px){
-  .bk-spine,.bk-pages{height:214px}
-}
-
-/* ---- مفاصل نضيفة: مفيش خطوط فاتحة بين الوش والكعب والورق ---- */
-.bk-front{box-shadow:inset -18px 0 22px -16px rgba(0,0,0,.55)}
-.bk-spine{box-shadow:inset 0 10px 14px -10px rgba(0,0,0,.6),inset 0 -10px 14px -10px rgba(0,0,0,.6)}
-.bk-pages{box-shadow:none;background:repeating-linear-gradient(180deg,#f6efdd 0 2px,#e3d8bf 2px 3px)}
-.bk-top{box-shadow:none;background:repeating-linear-gradient(90deg,#f6efdd 0 2px,#e3d8bf 2px 3px)}
-.bk-back{box-shadow:none}
-
-/* ---- الكتاب بيلف لوحده: لفة هادية ووقفة تانية ---- */
-@keyframes bkIdle{
-  0%,38%{transform:rotateX(9deg) rotateY(-24deg)}
-  56%,66%{transform:rotateX(5deg) rotateY(156deg)}
-  84%,100%{transform:rotateX(9deg) rotateY(-24deg)}
-}
-.bk3d{animation:bkIdle 22s ease-in-out infinite}
-.bk:hover .bk3d,.bk:focus-within .bk3d,.bk.turned .bk3d{animation:none}
-@media (prefers-reduced-motion: reduce){
-  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{animation:none}
-}
-
-/* أي فتلة بين الأوجه تبان من لون الكتاب مش فراغ فاتح، وميل أقل عشان سلوڤ الوش العلوي يختفي */
-.bk3d{background:#2f080d;border-radius:2px}
-.bk3d{transform:rotateX(4deg) rotateY(-24deg)}
-@keyframes bkIdle{
-  0%,38%{transform:rotateX(4deg) rotateY(-24deg)}
-  56%,66%{transform:rotateX(3deg) rotateY(156deg)}
-  84%,100%{transform:rotateX(4deg) rotateY(-24deg)}
-}
-
-/* الكعب من صورة الكتاب نفسها، واللفة مستمرة بهدوء */
-.bk-spine{background-size:100% 100%;background-position:center;background-repeat:no-repeat;background-color:#3a1017}
-@keyframes bkSpin{
-  from{transform:rotateX(4deg) rotateY(-24deg)}
-  to{transform:rotateX(4deg) rotateY(336deg)}
-}
-.bk3d{animation:bkSpin 30s linear infinite}
-.bk:hover .bk3d,.bk:focus-within .bk3d{animation-play-state:paused}
-.bk.turned .bk3d{animation:none;transform:rotateX(3deg) rotateY(161deg)}
-@media (prefers-reduced-motion: reduce){
-  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{animation:none}
+  .bk3d{animation:none}
+  .bk:hover .bk3d,.bk:focus-within .bk3d{transform:rotateX(4deg) rotateY(158deg)}
 }
