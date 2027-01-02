@@ -30,6 +30,15 @@ content:
             label: صورة البطاقة
             type: image
             description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم. ولو الصورة اتمسحت من المكتبة، البطاقة ترجع للصورة الافتراضية أو للبطاقة النصية من غير صورة."
+          - name: stage
+            label: القسم المدرسي
+            type: select
+            description: "لو الكتاب ده من إصدارات إعدادي أو ثانوي، اختاره هنا. هيطلع في رف الكتب المجسّم فوق صفحة الإصدارات، ومش هيظهر تاني في الشبكة العادية. سيبها فاضية لو كتاب عادي."
+            options:
+              placeholder: "لا (شبكة عادية)"
+              values:
+                - {value: prep, label: إعدادي}
+                - {value: sec, label: ثانوي}
           - name: imgpos
             label: موضع الصورة
             type: select
@@ -67,6 +76,15 @@ content:
             label: صورة البطاقة
             type: image
             description: "لو سيبتها فاضية، البطاقة تاخد الصورة الافتراضية للقسم."
+          - name: stage
+            label: القسم المدرسي
+            type: select
+            description: "لو الكتاب ده من إصدارات إعدادي أو ثانوي، اختاره هنا. هيطلع في رف الكتب المجسّم فوق صفحة الإصدارات، ومش هيظهر تاني في الشبكة العادية. سيبها فاضية لو كتاب عادي."
+            options:
+              placeholder: "لا (شبكة عادية)"
+              values:
+                - {value: prep, label: إعدادي}
+                - {value: sec, label: ثانوي}
           - name: imgpos
             label: موضع الصورة
             type: select

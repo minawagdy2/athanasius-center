@@ -65,6 +65,12 @@ def load(name):
         return [i for i in json.load(f).get("items", []) if i and i.get("title")]
 
 PUBS = [p for p in load("publications.json") if p.get("file") or p.get("post")]
+# الإصدارات المدرسية: الكتب اللي عليها "stage" بتظهر على رف مجسّم فوق صفحة الإصدارات
+STAGES = {"prep": "إعدادي", "sec": "ثانوي"}
+def is_staged(p):
+    return (p.get("stage") or "").strip() in STAGES
+FEATURED = [p for p in PUBS if is_staged(p)]
+GRID_PUBS = [p for p in PUBS if not is_staged(p)]
 AUDS = [a for a in load("audio.json") if a.get("file") or a.get("post")]
 TOTAL_SECS = sum(l["secs"] for l in LECTURES)
 
@@ -274,7 +280,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=41">
+<link rel="stylesheet" href="style.css?v=42">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
@@ -352,7 +358,7 @@ def footer():
   </div>
 </div>
 
-<script src="app.js?v=34"></script>
+<script src="app.js?v=35"></script>
 </body>
 </html>
 '''
@@ -531,8 +537,64 @@ def build_audio():
 '''
     return head(title, desc, BASE + "audio.html") + header("audio.html") + body + footer()
 
+
+def book_card(p):
+    """كتاب مجسّم ثلاثي الأبعاد: الغلاف اللي يرفعه هو الوجه الأمامي."""
+    cover = _img_ok(p.get("image"))
+    stage = STAGES[(p.get("stage") or "").strip()]
+    if cover:
+        front = f'<span class="bk-face bk-front" style="background-image:url(assets/cards/v2/{cover})"></span>'
+    else:
+        front = ('<span class="bk-face bk-front noimg"><b>' + e(p["title"]) +
+                 '</b><span class="bk-orn" aria-hidden="true">✦</span></span>')
+    if p.get("file"):
+        extra = f' data-pdf="{e(p["file"])}"'
+        if p.get("imgdir") and p.get("pages"):
+            extra += f' data-pdf-img="{e(p["imgdir"])}" data-pages="{p["pages"]}"'
+        extra += f' data-title="{e(p["title"])}"'
+        btn = f'<a class="btn gold bk-open" href="{e(p["file"])}"{extra} target="_blank" rel="noopener">افتح الكتاب</a>'
+    else:
+        btn = f'<a class="btn ghost bk-open" href="{e(p.get("post") or "#")}" target="_blank" rel="noopener">على التليجرام</a>'
+    meta = " · ".join([x for x in [p.get("author") or "", ar_size(p.get("size")),
+                                   ("%s صفحة" % ar(p["pages"])) if p.get("pages") else ""] if x])
+    return f'''<article class="bk" data-stage="{e(p.get("stage"))}">
+        <button class="bk-btn" type="button" aria-pressed="false" aria-label="اقلب الكتاب: {e(p["title"])}">
+          <span class="bk3d">
+            {front}
+            <span class="bk-face bk-back"></span>
+            <span class="bk-face bk-spine"></span>
+            <span class="bk-face bk-pages"></span>
+            <span class="bk-face bk-top"></span>
+          </span>
+        </button>
+        <div class="bk-info">
+          <span class="bk-stage">{e(stage)}</span>
+          <h3 class="bk-title">{e(p["title"])}</h3>
+          <span class="bk-meta">{f"<span>{e(meta)}</span>" if meta else ""}</span>
+          {btn}
+        </div>
+      </article>'''
+
+def shelf_band():
+    if not FEATURED:
+        return ""
+    books = "\n".join(book_card(p) for p in FEATURED)
+    n = len(FEATURED)
+    return f'''<div class="shelf-band reveal" id="shelf">
+        <div class="shelf-head">
+          <h2>رف الكتب المدرسية</h2>
+          <p>إصدارات إعدادي وثانوي، على رفّها الخاص. دوس على أي كتاب يلفّ، وتقدر تفتحه من الزرار اللي تحته.</p>
+        </div>
+        <div class="shelf">
+          <div class="shelf-books">
+            {books}
+          </div>
+          <span class="shelf-rail" aria-hidden="true"></span>
+        </div>
+      </div>'''
+
 def build_publications():
-    cards = "\n".join(pub_card(p) for p in PUBS)
+    cards = "\n".join(pub_card(p) for p in GRID_PUBS)
     title = "الإصدارات | " + NAME_AR
     desc = ("إصدارات مركز القديس البابا اثناسيوس الرسولي للتعليم المسيحي بالإسكندرية من الكتب والملازم، "
             "PDF يتفتح ويتقرأ على الموبايل أو الكمبيوتر.")
@@ -541,7 +603,8 @@ def build_publications():
     <div class="wrap section-block">
       {crumbs("الإصدارات")}
       {sec_head("الإصدارات", "إصدارات المركز من الكتب والملازم، PDF يتفتح ويتقرأ على الموبايل أو الكمبيوتر.")}
-      <div class="filter-wrap">{section_chips(PUBS)}</div>
+      {shelf_band()}
+      <div class="filter-wrap">{section_chips(GRID_PUBS)}</div>
       <div class="grid pub-grid" id="pubGrid">
       {cards}
       </div>

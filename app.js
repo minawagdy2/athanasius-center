@@ -418,6 +418,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight'){ if (imgMode && pdfPage > 1){ pdfPage--; showImg(); } else if (pdfDoc && pdfPage > 1){ pdfPage--; pdfRender(); } }
 });
 
+/* ---------------- 3D books on the featured shelf ---------------- */
+document.addEventListener('click', e => {
+  const b = e.target.closest('.bk-btn');
+  if (!b) return;
+  const art = b.closest('.bk');
+  if (!art) return;
+  const on = art.classList.toggle('turned');
+  b.setAttribute('aria-pressed', String(on));
+});
+
 /* ---------------- section filters (publications + audio) ---------------- */
 document.querySelectorAll('.sec-chips').forEach(bar => {
   const grid = (bar.closest('.section-block') || document).querySelector('.grid');
@@ -427,6 +437,8 @@ document.querySelectorAll('.sec-chips').forEach(bar => {
     if (!b) return;
     [...bar.querySelectorAll('.chip')].forEach(c => c.setAttribute('aria-pressed', String(c === b)));
     const sec = b.dataset.sec;
+    const shelf = document.getElementById('shelf');
+    if (shelf) shelf.hidden = sec !== 'all';
     grid.querySelectorAll('[data-section]').forEach(card => {
       card.hidden = sec !== 'all' && card.dataset.section !== sec;
     });

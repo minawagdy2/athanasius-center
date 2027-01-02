@@ -1,6 +1,17 @@
 {
   "items": [
     {
+      "title": "كورس BASIC — أساسيات الإيمان المسيحي",
+      "section": "العقيدة",
+      "date": "2027-01-02",
+      "size": "9.7 MB",
+      "pages": 34,
+      "file": "files/pdf/pdf-062.pdf",
+      "imgdir": "files/pubimg/062/",
+      "image": "/assets/cards/v2/course-basic-cover.jpg",
+      "stage": "prep"
+    },
+    {
       "title": "اهمية العقيدة",
       "section": "العقيدة",
       "date": "2026-12-30",
