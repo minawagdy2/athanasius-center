@@ -649,3 +649,16 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   56%,66%{transform:rotateX(3deg) rotateY(156deg)}
   84%,100%{transform:rotateX(4deg) rotateY(-24deg)}
 }
+
+/* الكعب من صورة الكتاب نفسها، واللفة مستمرة بهدوء */
+.bk-spine{background-size:100% 100%;background-position:center;background-repeat:no-repeat;background-color:#3a1017}
+@keyframes bkSpin{
+  from{transform:rotateX(4deg) rotateY(-24deg)}
+  to{transform:rotateX(4deg) rotateY(336deg)}
+}
+.bk3d{animation:bkSpin 30s linear infinite}
+.bk:hover .bk3d,.bk:focus-within .bk3d{animation-play-state:paused}
+.bk.turned .bk3d{animation:none;transform:rotateX(3deg) rotateY(161deg)}
+@media (prefers-reduced-motion: reduce){
+  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{animation:none}
+}
