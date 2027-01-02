@@ -640,3 +640,12 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 @media (prefers-reduced-motion: reduce){
   .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{animation:none}
 }
+
+/* أي فتلة بين الأوجه تبان من لون الكتاب مش فراغ فاتح، وميل أقل عشان سلوڤ الوش العلوي يختفي */
+.bk3d{background:#2f080d;border-radius:2px}
+.bk3d{transform:rotateX(4deg) rotateY(-24deg)}
+@keyframes bkIdle{
+  0%,38%{transform:rotateX(4deg) rotateY(-24deg)}
+  56%,66%{transform:rotateX(3deg) rotateY(156deg)}
+  84%,100%{transform:rotateX(4deg) rotateY(-24deg)}
+}
