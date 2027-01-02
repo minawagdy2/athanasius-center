@@ -621,3 +621,22 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 @media (max-width:520px){
   .bk-spine,.bk-pages{height:214px}
 }
+
+/* ---- مفاصل نضيفة: مفيش خطوط فاتحة بين الوش والكعب والورق ---- */
+.bk-front{box-shadow:inset -18px 0 22px -16px rgba(0,0,0,.55)}
+.bk-spine{box-shadow:inset 0 10px 14px -10px rgba(0,0,0,.6),inset 0 -10px 14px -10px rgba(0,0,0,.6)}
+.bk-pages{box-shadow:none;background:repeating-linear-gradient(180deg,#f6efdd 0 2px,#e3d8bf 2px 3px)}
+.bk-top{box-shadow:none;background:repeating-linear-gradient(90deg,#f6efdd 0 2px,#e3d8bf 2px 3px)}
+.bk-back{box-shadow:none}
+
+/* ---- الكتاب بيلف لوحده: لفة هادية ووقفة تانية ---- */
+@keyframes bkIdle{
+  0%,38%{transform:rotateX(9deg) rotateY(-24deg)}
+  56%,66%{transform:rotateX(5deg) rotateY(156deg)}
+  84%,100%{transform:rotateX(9deg) rotateY(-24deg)}
+}
+.bk3d{animation:bkIdle 22s ease-in-out infinite}
+.bk:hover .bk3d,.bk:focus-within .bk3d,.bk.turned .bk3d{animation:none}
+@media (prefers-reduced-motion: reduce){
+  .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{animation:none}
+}
