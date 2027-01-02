@@ -3,7 +3,7 @@
 يبني صفحات الموقع الثابتة من البيانات (publications.json / audio.json + المحاضرات).
 كل صفحة HTML كاملة المحتوى من غير جافاسكريبت، عشان الزاحف يشوف النص.
 """
-import json, os, html, re
+import json, os, html, re, subprocess
 
 BASE = "https://minawagdy2.github.io/athanasius-center/"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -538,21 +538,76 @@ def build_audio():
     return head(title, desc, BASE + "audio.html") + header("audio.html") + body + footer()
 
 
+def _pdf_pages(src):
+    try:
+        out = subprocess.run(["pdfinfo", src], capture_output=True, text=True).stdout
+        for line in out.splitlines():
+            if line.lower().startswith("pages:"):
+                return int(line.split()[1])
+    except Exception:
+        pass
+    return 0
+
+def _pdf_face(p, which):
+    """يطلع صورة غلاف من الـ PDF نفسه: which=front (أول صفحة) أو back (آخر صفحة).
+    بتتحفظ في assets/cards/v2 وبتبقى مخزّنة، فمش بتترسم كل بناء."""
+    f = str(p.get("file") or "")
+    if not f.lower().endswith(".pdf"):
+        return ""
+    src = os.path.join(HERE, f)
+    if not os.path.exists(src):
+        return ""
+    n = int(p.get("pages") or 0) or _pdf_pages(src)
+    if not n:
+        return ""
+    page = 1 if which == "front" else n
+    stem = os.path.splitext(os.path.basename(f))[0]
+    try:
+        tag = os.path.getsize(src)
+    except Exception:
+        tag = 0
+    name = "%s-%s-%d-%d.jpg" % (stem, which, n, tag)
+    out = os.path.join(HERE, "assets", "cards", "v2", name)
+    if not os.path.exists(out):
+        try:
+            subprocess.run(["pdftoppm", "-jpeg", "-r", "110", "-f", str(page), "-l", str(page),
+                            "-singlefile", src, out[:-4]], capture_output=True, timeout=120)
+        except Exception:
+            return ""
+        if not os.path.exists(out):
+            return ""
+        try:
+            from PIL import Image
+            im = Image.open(out).convert("RGB")
+            w, h = im.size
+            if max(w, h) > 1200:
+                k = 1200.0 / max(w, h)
+                im = im.resize((int(w * k), int(h * k)), Image.LANCZOS)
+            im.save(out, "JPEG", quality=86, optimize=True)
+        except Exception:
+            pass
+    return name
+
 def book_card(p):
     """كتاب مجسّم ثلاثي الأبعاد: الغلاف اللي يرفعه هو الوجه الأمامي."""
-    cover = _img_ok(p.get("image"))
+    cover = _img_ok(p.get("image")) or _pdf_face(p, "front")
     stage = STAGES[(p.get("stage") or "").strip()]
     if cover:
         front = f'<span class="bk-face bk-front" style="background-image:url(assets/cards/v2/{cover})"></span>'
     else:
         front = ('<span class="bk-face bk-front noimg"><b>' + e(p["title"]) +
                  '</b><span class="bk-orn" aria-hidden="true">✦</span></span>')
+    backc = _pdf_face(p, "back")
+    if backc:
+        back = f'<span class="bk-face bk-back" style="background-image:url(assets/cards/v2/{backc})"></span>'
+    else:
+        back = '<span class="bk-face bk-back"></span>'
     if p.get("file"):
         extra = f' data-pdf="{e(p["file"])}"'
         if p.get("imgdir") and p.get("pages"):
             extra += f' data-pdf-img="{e(p["imgdir"])}" data-pages="{p["pages"]}"'
         extra += f' data-title="{e(p["title"])}"'
-        btn = f'<a class="btn gold bk-open" href="{e(p["file"])}"{extra} target="_blank" rel="noopener">افتح الكتاب</a>'
+        btn = f'<a class="btn primary bk-open" href="{e(p["file"])}"{extra} target="_blank" rel="noopener">افتح الكتاب</a>'
     else:
         btn = f'<a class="btn ghost bk-open" href="{e(p.get("post") or "#")}" target="_blank" rel="noopener">على التليجرام</a>'
     meta = " · ".join([x for x in [p.get("author") or "", ar_size(p.get("size")),
@@ -561,7 +616,7 @@ def book_card(p):
         <button class="bk-btn" type="button" aria-pressed="false" aria-label="اقلب الكتاب: {e(p["title"])}">
           <span class="bk3d">
             {front}
-            <span class="bk-face bk-back"></span>
+            {back}
             <span class="bk-face bk-spine"></span>
             <span class="bk-face bk-pages"></span>
             <span class="bk-face bk-top"></span>
