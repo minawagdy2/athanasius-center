@@ -280,7 +280,7 @@ def head(title, desc, canonical, extra_ld=""):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 {jsonld(ORG_LD)}
 {jsonld(WEBSITE_LD)}
 {extra_ld}
@@ -588,16 +588,38 @@ def _pdf_face(p, which):
             pass
     return name
 
+def _book_faces(p):
+    """(وش، ظهر) الكتاب. لو الصورة المرفوعة سبريد (عرضها ضعف طولها تقريبًا)
+    بتتقسم نصين: الشمال وش الغلاف واليمين ظهره. الصورة العادية تبقى الوش بس."""
+    img = _img_ok(p.get("image"))
+    if img:
+        src = os.path.join(HERE, "assets", "cards", "v2", img)
+        try:
+            from PIL import Image
+            im = Image.open(src).convert("RGB")
+            w, h = im.size
+            if w >= h * 1.2:
+                stem = os.path.splitext(img)[0]
+                f = os.path.join(HERE, "assets", "cards", "v2", stem + "-front.jpg")
+                bk = os.path.join(HERE, "assets", "cards", "v2", stem + "-back.jpg")
+                if not (os.path.exists(f) and os.path.exists(bk)):
+                    im.crop((0, 0, w // 2, h)).save(f, "JPEG", quality=90, optimize=True)
+                    im.crop((w // 2, 0, w, h)).save(bk, "JPEG", quality=90, optimize=True)
+                return stem + "-front.jpg", stem + "-back.jpg"
+        except Exception:
+            pass
+        return img, _pdf_face(p, "back")
+    return _pdf_face(p, "front"), _pdf_face(p, "back")
+
 def book_card(p):
     """كتاب مجسّم ثلاثي الأبعاد: الغلاف اللي يرفعه هو الوجه الأمامي."""
-    cover = _img_ok(p.get("image")) or _pdf_face(p, "front")
+    cover, backc = _book_faces(p)
     stage = STAGES[(p.get("stage") or "").strip()]
     if cover:
         front = f'<span class="bk-face bk-front" style="background-image:url(assets/cards/v2/{cover})"></span>'
     else:
         front = ('<span class="bk-face bk-front noimg"><b>' + e(p["title"]) +
                  '</b><span class="bk-orn" aria-hidden="true">✦</span></span>')
-    backc = _pdf_face(p, "back")
     if backc:
         back = f'<span class="bk-face bk-back" style="background-image:url(assets/cards/v2/{backc})"></span>'
     else:
@@ -612,7 +634,8 @@ def book_card(p):
         btn = f'<a class="btn ghost bk-open" href="{e(p.get("post") or "#")}" target="_blank" rel="noopener">على التليجرام</a>'
     meta = " · ".join([x for x in [p.get("author") or "", ar_size(p.get("size")),
                                    ("%s صفحة" % ar(p["pages"])) if p.get("pages") else ""] if x])
-    return f'''<article class="bk" data-stage="{e(p.get("stage"))}">
+    depth = max(9, min(34, round(8 + (p.get("pages") or 0) * 0.35)))
+    return f'''<article class="bk" data-stage="{e(p.get("stage"))}" style="--bd:{depth}px">
         <button class="bk-btn" type="button" aria-pressed="false" aria-label="اقلب الكتاب: {e(p["title"])}">
           <span class="bk3d">
             {front}

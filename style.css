@@ -500,18 +500,18 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .bk{width:198px;display:flex;flex-direction:column;align-items:center;position:relative}
 .bk-btn{
   background:none;border:0;padding:0;margin:0;cursor:pointer;display:block;
-  width:170px;height:246px;perspective:1200px;position:relative;
+  width:174px;height:246px;perspective:1200px;position:relative;
 }
 .bk3d{
-  position:relative;display:block;width:170px;height:246px;
+  position:relative;display:block;width:174px;height:246px;
   transform-style:preserve-3d;
   transform:rotateX(6deg) rotateY(-19deg);
   transition:transform .95s cubic-bezier(.22,.61,.36,1);
 }
-.bk:hover .bk3d,.bk-btn:focus-visible .bk3d,.bk.turned .bk3d{transform:rotateX(4deg) rotateY(-158deg)}
-.bk-face{position:absolute;top:0;left:0;width:170px;height:246px;border-radius:2px}
+.bk:hover .bk3d,.bk-btn:focus-visible .bk3d,.bk.turned .bk3d{transform:rotateX(3deg) rotateY(161deg)}
+.bk-face{position:absolute;top:0;left:0;width:174px;height:246px;border-radius:2px}
 .bk-front{
-  transform:translateZ(15px);
+  transform:translateZ(calc(var(--bd,30px) / 2));
   background:#3a1017 center/cover no-repeat;
   box-shadow:inset 0 0 0 1px rgba(232,199,146,.38),inset -16px 0 20px -14px rgba(0,0,0,.55);
 }
@@ -523,19 +523,19 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
 .bk-front.noimg::after{content:"";position:absolute;inset:9px;border:1px solid rgba(232,199,146,.42);pointer-events:none}
 .bk-front.noimg b{font-family:'Amiri',Georgia,serif;font-weight:700;font-size:15px;line-height:1.7;color:#e8c792;position:relative;z-index:1}
 .bk-orn{color:rgba(232,199,146,.75);font-size:11px;position:relative;z-index:1}
-.bk-back{transform:translateZ(-15px) rotateY(180deg);background:#2a0a10;background-size:cover;background-position:center;background-repeat:no-repeat}
+.bk-back{transform:translateZ(calc(var(--bd,30px) / -2)) rotateY(180deg);background:#2a0a10;background-size:cover;background-position:center;background-repeat:no-repeat}
 .bk-spine{
-  width:30px;left:auto;right:0;transform-origin:right center;transform:rotateY(90deg) translateZ(15px);
+  width:var(--bd,30px);left:auto;right:0;transform-origin:right center;transform:rotateY(90deg) translateZ(calc(var(--bd,30px) / 2));
   background:linear-gradient(90deg,#1d0709,#4a1414 42%,#2a0a10 100%);
   box-shadow:inset 0 0 0 1px rgba(232,199,146,.16);
 }
 .bk-pages{
-  width:26px;left:-26px;transform-origin:left center;transform:rotateY(90deg) translateZ(15px);
+  width:calc(var(--bd,30px) - 4px);left:calc(-1 * (var(--bd,30px) - 4px));transform-origin:left center;transform:rotateY(90deg) translateZ(calc(var(--bd,30px) / 2));
   background:repeating-linear-gradient(180deg,#f6efe1 0 2px,#e4d8c2 2px 3px);
   box-shadow:inset 0 0 12px rgba(120,90,50,.25);
 }
 .bk-top{
-  width:170px;height:30px;transform-origin:center top;transform:rotateX(90deg) translateZ(-15px);
+  width:174px;height:var(--bd,30px);transform-origin:center top;transform:rotateX(90deg) translateZ(calc(var(--bd,30px) / -2));
   background:linear-gradient(180deg,#f6efe1,#dccdb3);
 }
 .bk::after{
@@ -555,13 +555,13 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .shelf-band{padding:20px 10px 0}
   .shelf-books{gap:20px 12px}
   .bk{width:164px}
-  .bk-btn,.bk3d,.bk-front,.bk-back,.bk-top{width:148px}
+  .bk-btn,.bk3d,.bk-front,.bk-back,.bk-top{width:152px}
   .bk-btn,.bk3d,.bk-front,.bk-back{height:214px}
-  .bk-top{height:26px;transform:rotateX(90deg) translateZ(-13px)}
-  .bk-front{transform:translateZ(13px)}
-  .bk-back{transform:translateZ(-13px) rotateY(180deg)}
-  .bk-spine{width:26px;transform:rotateY(90deg) translateZ(13px)}
-  .bk-pages{width:22px;left:-22px;transform:rotateY(90deg) translateZ(13px)}
+  .bk-top{height:var(--bd,26px);transform:rotateX(90deg) translateZ(calc(var(--bd,26px) / -2))}
+  .bk-front{transform:translateZ(calc(var(--bd,26px) / 2))}
+  .bk-back{transform:translateZ(calc(var(--bd,26px) / -2)) rotateY(180deg)}
+  .bk-spine{width:var(--bd,26px);transform:rotateY(90deg) translateZ(calc(var(--bd,26px) / 2))}
+  .bk-pages{width:calc(var(--bd,26px) - 4px);left:calc(-1 * (var(--bd,26px) - 4px));transform:rotateY(90deg) translateZ(calc(var(--bd,26px) / 2))}
   .shelf-rail{top:208px}
   .bk::after{top:200px;width:152px}
   .bk-title{font-size:14.5px;max-width:160px}
