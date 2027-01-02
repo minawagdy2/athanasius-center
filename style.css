@@ -615,3 +615,6 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .shelf-rail{top:208px;width:min(320px,calc(100% - 24px))}
   .bk::after{top:204px;width:132px;height:12px}
 }
+
+/* وقفة الكتاب: ميل بسيط لتحت عشان بلوك الورق يبان من فوق، والكعب على اليمين */
+.bk3d{transform:rotateX(9deg) rotateY(-24deg)}
