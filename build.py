@@ -5,7 +5,7 @@
 """
 import json, os, html, re, subprocess
 
-BASE = "https://minawagdy2.github.io/athanasius-center/"
+BASE = "https://athanasius-center.github.io/"
 HERE = os.path.dirname(os.path.abspath(__file__))
 NAME_AR = "مركز القديس البابا اثناسيوس الرسولي"
 NAME_FULL = "مركز القديس البابا اثناسيوس الرسولي للتعليم المسيحي بالإسكندرية"

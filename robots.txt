@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://minawagdy2.github.io/athanasius-center/sitemap.xml
+Sitemap: https://athanasius-center.github.io/sitemap.xml
