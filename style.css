@@ -596,3 +596,22 @@ h1,h2,h3{font-family:'Amiri',Georgia,serif;font-weight:700;line-height:1.4;margi
   .bk3d,.bk:hover .bk3d,.bk.turned .bk3d{transition:none}
   .bk:hover .bk3d,.bk.turned .bk3d{transform:rotateX(3deg) rotateY(161deg)}
 }
+
+/* ---- الرف: خط واحد نضيف، ومفيش حاجة بتاكل اللمسة ---- */
+.shelf-rail{
+  top:240px;left:50%;right:auto;transform:translateX(-50%);
+  width:min(560px,calc(100% - 40px));height:3px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(90,22,29,0),#5a161d 12%,#8a6a1f 50%,#5a161d 88%,rgba(90,22,29,0));
+  box-shadow:0 7px 16px -6px rgba(58,13,20,.45),0 1px 0 rgba(232,199,146,.35);
+  pointer-events:none;z-index:1;
+}
+.bk::after{
+  pointer-events:none;top:236px;width:150px;height:14px;
+  background:radial-gradient(50% 50% at 50% 50%,rgba(58,13,20,.38),rgba(58,13,20,0) 72%);
+}
+.bk{position:relative;z-index:2}
+.bk-btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;z-index:3}
+@media (max-width:520px){
+  .shelf-rail{top:208px;width:min(320px,calc(100% - 24px))}
+  .bk::after{top:204px;width:132px;height:12px}
+}
